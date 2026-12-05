@@ -1,0 +1,6 @@
+{
+  "name": "UP Labor Social – Sede Coclé",
+  "description": "Plataforma institucional de gestión de Labor Social Universitaria del Centro Regional Universitario de Coclé (Universidad de Panamá).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

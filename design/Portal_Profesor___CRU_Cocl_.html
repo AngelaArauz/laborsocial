@@ -1,0 +1,1226 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Profesor — UP Labor Social – Sede Coclé</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce90c385038ca6b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D6B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0B2E52',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C39',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-secondary': '#F4F6F8',
+        'on-surface-secondary': '#555555',
+        'outline': '#E2E6EA',
+        'surface-dark-menu': '#222222',
+        'on-surface-dark-menu': '#FFFFFF',
+        'validated': '#2E9E5B',
+        'validated-container': '#C3FFCE',
+        'on-validated-container': '#00210D',
+        'pending': '#F2A33A',
+        'pending-container': '#FFEEDF',
+        'on-pending-container': '#472A00',
+        'rejected': '#D64545',
+        'rejected-container': '#FFEDEB',
+        'on-rejected-container': '#68000C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html[data-theme="dark"] body { background-color: #0f172a; color: #f1f5f9; }
+    html[data-theme="dark"] header,
+    html[data-theme="dark"] .bg-surface { background-color: #1e293b; color: #f1f5f9; }
+    html[data-theme="dark"] .bg-surface-secondary { background-color: #0f172a; }
+    html[data-theme="dark"] .border-outline { border-color: #334155; }
+    html[data-theme="dark"] .text-on-surface { color: #f1f5f9; }
+    html[data-theme="dark"] .text-on-surface-secondary { color: #94a3b8; }
+    html[data-theme="dark"] header .text-primary,
+    html[data-theme="dark"] main .text-primary { color: #93c5fd; }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea { background-color: #0f172a; color: #f1f5f9; border-color: #475569; }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body min-h-screen flex">
+
+  <!-- Barra lateral fija azul marino -->
+  <aside id="sidebar" class="w-64 bg-primary text-on-primary sticky top-0 h-screen z-40 flex flex-col justify-between shrink-0">
+    <div>
+      <div class="h-16 px-5 flex items-center gap-3 border-b border-primary-hover">
+        <div class="w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center font-headline font-bold text-title-md shrink-0">UP</div>
+        <div class="sidebar-label overflow-hidden">
+          <p class="font-headline text-label-lg text-on-primary leading-tight" data-design-text-token="label-lg">UP Labor Social</p>
+          <p class="font-body text-label-sm text-primary-container" data-design-text-token="label-sm">Sede Coclé</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="toggleSidebar()" aria-label="Colapsar barra lateral" class="hidden lg:flex absolute -right-3.5 top-24 w-7 h-7 rounded-full bg-surface border border-outline text-primary shadow-md items-center justify-center hover:bg-primary-container cursor-pointer z-40">
+        <span id="collapseIcon" class="material-symbols-outlined text-[16px]">chevron_left</span>
+      </button>
+
+      <nav aria-label="Navegación Profesor" class="p-3 flex flex-col gap-1">
+        <button type="button" onclick="switchTab(&#39;dashboard&#39;)" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">dashboard</span>
+          <span class="sidebar-label" data-design-text-token="label-lg">Dashboard</span>
+        </button>
+        <button type="button" onclick="switchTab(&#39;proyectos&#39;)" data-tab="proyectos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">folder_managed</span>
+          <span class="sidebar-label" data-design-text-token="label-lg">Mis proyectos</span>
+        </button>
+        <button type="button" onclick="switchTab(&#39;horas&#39;)" data-tab="horas" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">fact_check</span>
+          <span class="sidebar-label" data-design-text-token="label-lg">Horas y evidencias</span>
+        </button>
+        <button type="button" onclick="switchTab(&#39;avisos&#39;)" data-tab="avisos" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">campaign</span>
+          <span class="sidebar-label" data-design-text-token="label-lg">Avisos a estudiantes</span>
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <!-- Contenido principal -->
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Header blanco -->
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4">
+      <div class="flex-1 text-center">
+        <span id="profHeaderSub" class="font-headline text-title-md text-primary" data-design-text-token="title-md">Portal Docente · Sede Coclé</span>
+      </div>
+      <div class="flex items-center gap-2 relative">
+        <button type="button" aria-label="Buscar" class="w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">search</span></button>
+        <button type="button" aria-label="Notificaciones" class="relative w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-pending"></span></button>
+        <button type="button" onclick="toggleProfMsgMenu()" aria-label="Mensajes" class="relative w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span>
+          <span id="profMsgBadge" class="hidden absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-[10px] flex items-center justify-center tabular-nums">0</span>
+        </button>
+        <div id="profMsgMenu" class="hidden absolute right-12 top-14 w-80 rounded-md bg-surface border border-outline shadow-xl py-2 z-50">
+          <div class="px-4 py-2.5 border-b border-outline flex items-center justify-between gap-2">
+            <span class="font-label text-label-lg text-on-surface">Avisos de Administración</span>
+            <button type="button" onclick="markProfMsgsRead()" class="font-label text-label-sm text-primary hover:underline cursor-pointer">Marcar leídos</button>
+          </div>
+          <div id="profMsgList" class="divide-y divide-outline max-h-80 overflow-y-auto"></div>
+        </div>
+
+        <button type="button" onclick="toggleProfileMenu()" aria-label="Menú de perfil" class="ml-2 w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center hover:bg-primary-hover cursor-pointer">
+          <span>RM</span>
+        </button>
+
+        <div id="profileMenu" class="hidden absolute right-0 top-14 w-64 rounded-md bg-surface-dark-menu text-on-surface-dark-menu shadow-xl py-2 z-50">
+          <div class="px-4 py-3 border-b border-on-surface-secondary/30">
+            <p class="font-label text-label-lg text-on-surface-dark-menu">Prof. Ricardo Mendoza</p>
+            <p class="font-body text-body-sm text-outline">ricardo.mendoza@up.ac.pa</p>
+          </div>
+          <a href="#" onclick="switchTab(&#39;perfil&#39;); toggleProfileMenu();" class="flex items-center gap-3 px-4 py-2 text-body-sm hover:bg-primary"><span class="material-symbols-outlined text-[18px]">person</span>Perfil</a>
+          <a href="#" onclick="openPrefsModal(); toggleProfileMenu();" class="flex items-center gap-3 px-4 py-2 text-body-sm hover:bg-primary"><span class="material-symbols-outlined text-[18px]">tune</span>Preferencias</a>
+          <div class="mt-1 pt-1 border-t border-on-surface-secondary/30">
+            <a href="../login/LoginInstitucional.html" class="flex items-center gap-3 px-4 py-2 text-body-sm text-rejected-container hover:bg-rejected"><span class="material-symbols-outlined text-[18px]">logout</span>Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner curvo -->
+    <div class="bg-primary text-on-primary px-6 pt-6 pb-8 rounded-b-xl">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p id="profBannerPeriod" class="font-label text-label-sm text-primary-container uppercase tracking-wide" data-design-text-token="label-sm">Portal Profesor · CRU Coclé · 2026 · II Semestre</p>
+          <h1 id="pageTitle" class="font-headline text-display-lg text-on-primary mt-1" data-design-text-token="display-lg">Panel Docente</h1>
+          <div class="w-16 h-1 bg-surface rounded-full mt-2"></div>
+        </div>
+        <div class="flex flex-wrap items-center gap-3">
+          <button type="button" onclick="openExcelReportModal()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary-hover border border-on-primary/30 text-on-primary font-label text-label-lg hover:bg-surface hover:text-primary transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">table_view</span>
+            <span data-design-text-token="label-lg">Exportar reporte Excel</span>
+          </button>
+          <button type="button" onclick="openProjectModal()" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-surface text-primary font-label text-label-lg hover:bg-primary-container transition-colors cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_circle</span>
+            <span data-design-text-token="label-lg">Publicar proyecto</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 flex flex-col gap-6">
+
+      <!-- TAB 0: DASHBOARD DOCENTE -->
+      <section id="tab-dashboard" class="tab-panel flex flex-col gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-body text-body-sm text-on-surface-secondary">Proyectos publicados</span>
+            <p id="kpiProjCount" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+            <span class="font-label text-label-sm text-primary">Activos en Sede Coclé</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-body text-body-sm text-on-surface-secondary">Estudiantes inscritos</span>
+            <p id="kpiEnrolledCount" class="font-headline text-headline-lg text-on-surface tabular-nums">0</p>
+            <span class="font-label text-label-sm text-on-surface-secondary">En tus proyectos</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-body text-body-sm text-on-surface-secondary">Horas reportadas</span>
+            <p id="kpiReportedHours" class="font-headline text-headline-lg text-validated tabular-nums">0 h</p>
+            <span class="font-label text-label-sm text-on-surface-secondary">Sesiones enviadas</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-body text-body-sm text-on-surface-secondary">Por aprobar</span>
+            <p id="kpiPendingEnroll" class="font-headline text-headline-lg text-on-pending-container tabular-nums">0</p>
+            <span class="font-label text-label-sm text-on-surface-secondary">Solicitudes en espera</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-2">
+            <span class="font-body text-body-sm text-on-surface-secondary">Cupos disponibles</span>
+            <p id="kpiAvailableSeats" class="font-headline text-headline-lg text-primary tabular-nums">0</p>
+            <span class="font-label text-label-sm text-on-surface-secondary">Plazas abiertas</span>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Ocupación por proyecto</h2>
+              <div class="w-10 h-1 bg-primary rounded-full mt-1.5"></div>
+            </div>
+            <div id="profProjectBars" class="flex flex-col gap-3"></div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Sesiones registradas por mes (2026)</h2>
+              <div class="w-10 h-1 bg-primary rounded-full mt-1.5"></div>
+            </div>
+            <div class="flex-1 flex items-end justify-between gap-3 pt-6 pb-2 min-h-[180px]">
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary-container rounded-t h-12"></div><span class="text-label-sm text-on-surface-secondary">Jul</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary-container rounded-t h-20"></div><span class="text-label-sm text-on-surface-secondary">Ago</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary rounded-t h-28"></div><span class="text-label-sm text-on-surface-secondary">Sep</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary rounded-t h-32"></div><span class="text-label-sm text-on-surface-secondary">Oct</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-validated rounded-t h-40"></div><span class="text-label-sm text-on-surface font-semibold">Nov</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 1: MIS PROYECTOS -->
+      <section id="tab-proyectos" class="tab-panel hidden grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div id="projectsGrid" class="contents"></div>
+      </section>
+
+      <!-- TAB 2: HORAS Y EVIDENCIAS DE ESTUDIANTES -->
+      <section id="tab-horas" class="tab-panel hidden flex flex-col gap-6">
+        <article class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Horas y evidencias de estudiantes</h2>
+            <div class="w-10 h-1 bg-primary rounded-full mt-1.5 mb-2"></div>
+            <p class="font-body text-body-sm text-on-surface-secondary">Revisa las horas y evidencias enviadas por tus estudiantes y envíalas a Administración para su validación.</p>
+          </div>
+          <div class="border border-outline rounded-md overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="bg-surface-secondary border-b border-outline">
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Estudiante</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Proyecto y Descripción</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Evidencia</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Horas</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Estado</th>
+                  <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Acciones</th>
+                </tr>
+              </thead>
+              <tbody id="profEvidenceBody" class="divide-y divide-outline"></tbody>
+            </table>
+          </div>
+        </article>
+      </section>
+
+      <!-- TAB 3: PERFIL DOCENTE -->
+      <section id="tab-perfil" class="tab-panel hidden">
+        <article class="bg-surface border border-outline rounded-md p-6 shadow-sm max-w-3xl flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div id="profAvatarBig" class="w-16 h-16 rounded-full bg-primary text-on-primary font-headline text-headline-lg flex items-center justify-center shrink-0">RM</div>
+            <div>
+              <h2 id="profDisplayName" class="font-headline text-headline-md text-on-surface">Prof. Ricardo Mendoza</h2>
+              <p id="profDisplayEmail" class="font-body text-body-sm text-on-surface-secondary">ricardo.mendoza@up.ac.pa</p>
+              <p id="profDisplayFac" class="font-label text-label-sm text-primary">Sede Coclé</p>
+            </div>
+          </div>
+          <form id="profProfileForm" onsubmit="saveProfProfile(event)" class="border-t border-outline pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Nombre completo</label>
+              <input id="profNameInput" type="text" required class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Cédula</label>
+              <input id="profCedulaInput" type="text" required class="w-full rounded border border-outline px-3 py-2 font-mono text-mono-md">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Correo institucional (@up.ac.pa)</label>
+              <input id="profEmailInput" type="email" required placeholder="profesor@up.ac.pa" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Contraseña</label>
+              <div class="relative flex items-center">
+                <input id="profPasswordInput" type="password" minlength="6" placeholder="Mínimo 6 caracteres" class="w-full rounded border border-outline px-3 py-2 pr-10 font-mono text-mono-md">
+                <button type="button" onclick="toggleProfilePass(&#39;profPasswordInput&#39;, &#39;profPassEye&#39;)" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 text-on-surface-secondary hover:text-primary cursor-pointer">
+                  <span id="profPassEye" class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Biografía y líneas de trabajo social</label>
+              <textarea id="profBioInput" rows="2" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm"></textarea>
+            </div>
+            <div class="md:col-span-2 flex items-center justify-between gap-3">
+              <span id="profSavedMsg" class="hidden font-body text-body-sm text-on-validated-container bg-validated-container px-3 py-1.5 rounded">Perfil actualizado y sincronizado con Administración.</span>
+              <button type="submit" class="ml-auto inline-flex items-center gap-2 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                <span>Guardar cambios</span>
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+      <!-- TAB 4: AVISOS Y MENSAJERÍA (SOLO ESTUDIANTES) -->
+      <section id="tab-avisos" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <article class="lg:col-span-5 bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4 self-start">
+          <div class="flex items-center gap-2.5 border-b border-outline pb-3">
+            <span class="material-symbols-outlined text-[22px] text-primary">campaign</span>
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Enviar aviso a estudiantes</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary">Los mensajes enviados aquí llegarán únicamente a los estudiantes.</p>
+            </div>
+          </div>
+          <form id="profMsgForm" onsubmit="sendProfAnnouncement(event)" class="flex flex-col gap-4">
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Destinatarios</label>
+              <div class="w-full rounded border border-outline bg-surface-secondary px-3 py-2 font-label text-label-sm text-primary flex items-center gap-2">
+                <span class="material-symbols-outlined text-[16px]">school</span>
+                <span>Solo Estudiantes</span>
+              </div>
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Asunto del aviso</label>
+              <input id="profMsgTitle" type="text" required placeholder="Ej. Cambio de horario de jornada en Coclé" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Mensaje</label>
+              <textarea id="profMsgBody" rows="4" required placeholder="Escribe aquí las indicaciones o avisos para tus estudiantes..." class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm"></textarea>
+            </div>
+            <div class="flex items-center justify-between gap-2">
+              <span id="profMsgSentFeedback" class="hidden font-body text-body-sm text-on-validated-container bg-validated-container px-3 py-1.5 rounded">Aviso enviado a estudiantes.</span>
+              <button type="submit" class="ml-auto inline-flex items-center gap-2 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                <span>Enviar aviso</span>
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <article class="lg:col-span-7 bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+          <div class="flex items-center justify-between border-b border-outline pb-3">
+            <div>
+              <h2 class="font-headline text-title-md text-on-surface">Historial de avisos a estudiantes</h2>
+              <p class="font-body text-body-sm text-on-surface-secondary">Comunicados publicados para los estudiantes del CRU Coclé.</p>
+            </div>
+          </div>
+          <div id="profSentMsgsList" class="flex flex-col gap-3"></div>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal crear proyecto -->
+  <div id="projectModal" class="hidden fixed inset-0 z-50 bg-surface-dark-menu/60 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline rounded-lg max-w-lg w-full p-6 shadow-xl flex flex-col gap-4">
+      <h3 class="font-headline text-headline-md text-on-surface">Publicar nuevo proyecto</h3>
+      <input id="pTitle" type="text" placeholder="Título del proyecto" class="w-full rounded border border-outline px-3 py-2 font-body text-body-md">
+      <input id="pPlace" type="text" placeholder="Comunidad / Lugar" class="w-full rounded border border-outline px-3 py-2 font-body text-body-md">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Facultad</label>
+          <select id="pFaculty" onchange="syncProjectCareers()" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm"></select>
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Carrera dirigida</label>
+          <select id="pCareer" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm">
+            <option value>Todas las carreras de la facultad</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <input id="pSeats" type="number" min="1" value="10" placeholder="Cupos totales" class="w-full rounded border border-outline px-3 py-2 font-body text-body-md">
+        <input id="pHours" type="number" min="1" value="20" placeholder="Horas que otorga" class="w-full rounded border border-outline px-3 py-2 font-body text-body-md">
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="document.getElementById(&#39;projectModal&#39;).classList.add(&#39;hidden&#39;)" class="px-4 py-2 rounded border border-outline font-label text-label-lg cursor-pointer">Cancelar</button>
+        <button type="button" onclick="saveProject()" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg cursor-pointer">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Reporte Excel Formal Docente -->
+  <div id="excelReportModal" class="hidden fixed inset-0 z-50 bg-surface-dark-menu/60 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline rounded-lg max-w-4xl w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-4 border-b border-outline pb-3">
+        <div class="flex items-center gap-2.5">
+          <span class="material-symbols-outlined text-[24px] text-validated">table_view</span>
+          <div>
+            <h3 class="font-headline text-headline-md text-on-surface">Vista previa de Reporte Excel (.xlsx)</h3>
+            <p class="font-body text-body-sm text-on-surface-secondary">Listado formal de estudiantes inscritos y horas reportadas en tus proyectos.</p>
+          </div>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;excelReportModal&#39;).classList.add(&#39;hidden&#39;)" class="text-on-surface-secondary hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined">close</span></button>
+      </div>
+
+      <div class="border border-outline rounded-md overflow-x-auto bg-surface">
+        <div class="bg-primary text-on-primary px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <p class="font-headline text-title-md text-on-primary">UNIVERSIDAD DE PANAMÁ · CRU COCLÉ</p>
+            <p class="font-body text-body-sm text-primary-container">Reporte Docente de Participación y Horas · Periodo 2026-II</p>
+          </div>
+          <span id="excelMetaDate" class="font-mono text-mono-md text-primary-container"></span>
+        </div>
+        <table class="w-full text-left border-collapse">
+          <thead>
+            <tr class="bg-surface-secondary border-b border-outline">
+              <th class="px-3 py-2 border-r border-outline font-mono text-label-sm text-on-surface-secondary text-center w-10">#</th>
+              <th class="px-3 py-2 border-r border-outline font-label text-label-sm text-on-surface uppercase">A · Estudiante</th>
+              <th class="px-3 py-2 border-r border-outline font-label text-label-sm text-on-surface uppercase">B · Cédula</th>
+              <th class="px-3 py-2 border-r border-outline font-label text-label-sm text-on-surface uppercase">C · Proyecto</th>
+              <th class="px-3 py-2 border-r border-outline font-label text-label-sm text-on-surface uppercase">D · Inscripción</th>
+              <th class="px-3 py-2 border-r border-outline font-label text-label-sm text-on-surface uppercase text-right">E · Horas</th>
+              <th class="px-3 py-2 font-label text-label-sm text-on-surface uppercase">F · Estado</th>
+            </tr>
+          </thead>
+          <tbody id="excelPreviewBody" class="divide-y divide-outline"></tbody>
+          <tfoot>
+            <tr class="bg-surface-secondary border-t-2 border-primary font-label">
+              <td class="px-3 py-2.5 border-r border-outline text-center text-label-sm text-on-surface-secondary">Σ</td>
+              <td colspan="4" class="px-3 py-2.5 border-r border-outline text-body-sm text-on-surface font-semibold">TOTAL GENERAL DE HORAS REPORTADAS</td>
+              <td id="excelTotalHours" class="px-3 py-2.5 border-r border-outline text-label-lg text-primary text-right tabular-nums">0 h</td>
+              <td id="excelTotalCount" class="px-3 py-2.5 text-label-sm text-on-surface-secondary">0 estudiantes</td>
+            </tr>
+          </tfoot>
+        </table>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+        <span id="excelCopyFeedback" class="hidden font-body text-body-sm text-on-validated-container bg-validated-container px-3 py-1.5 rounded">Tabla copiada al portapapeles. Pégala directamente en Excel (Ctrl+V).</span>
+        <div class="flex items-center gap-2 ml-auto">
+          <button type="button" onclick="document.getElementById(&#39;excelReportModal&#39;).classList.add(&#39;hidden&#39;)" class="px-4 py-2 rounded border border-outline text-on-surface font-label text-label-lg cursor-pointer">Cerrar</button>
+          <button type="button" onclick="copyExcelTSV()" class="inline-flex items-center gap-2 px-4 py-2 rounded bg-validated text-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer">
+            <span class="material-symbols-outlined text-[18px]">content_copy</span>
+            <span>Copiar tabla para Excel</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Preferencias del Portal -->
+  <div id="preferencesModal" class="hidden fixed inset-0 z-50 bg-surface-dark-menu/60 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline rounded-lg max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[22px] text-primary">tune</span>
+          <h3 class="font-headline text-headline-md text-on-surface">Preferencias del Portal</h3>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;preferencesModal&#39;).classList.add(&#39;hidden&#39;)" class="text-on-surface-secondary hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex flex-col gap-4">
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Tema visual</label>
+          <select id="prefTheme" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="light">Claro institucional</option>
+            <option value="dark">Oscuro (descanso visual)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Densidad y espacio visual</label>
+          <select id="prefDensity" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="normal">Estándar institucional</option>
+            <option value="spacious">Amplia y relajada</option>
+            <option value="compact">Compacta (más datos en pantalla)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Tamaño de texto</label>
+          <select id="prefFontSize" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="normal">Normal (16 px)</option>
+            <option value="large">Grande · Lectura fácil (18 px)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Barra lateral al iniciar</label>
+          <select id="prefSidebar" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="expanded">Expandida con etiquetas</option>
+            <option value="collapsed">Contraída (solo íconos)</option>
+          </select>
+        </div>
+        <label class="inline-flex items-center gap-2.5 cursor-pointer">
+          <input type="checkbox" id="prefBorders" class="rounded border-outline text-primary focus:ring-primary">
+          <span class="font-body text-body-sm text-on-surface">Resaltar bordes de tarjetas y tablas</span>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-outline">
+        <button type="button" onclick="document.getElementById(&#39;preferencesModal&#39;).classList.add(&#39;hidden&#39;)" class="px-4 py-2 rounded border border-outline font-label text-label-lg cursor-pointer">Cancelar</button>
+        <button type="button" onclick="savePreferences()" class="px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = 'up_labor_social_db_v1';
+    const SESSION_KEY = 'up_labor_social_session';
+    const PREFS_KEY = 'up_labor_social_prefs_prof';
+
+    function getPreferences() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { theme: 'light', density: 'normal', fontSize: 'normal', sidebar: 'expanded', highBorders: false };
+    }
+
+    function applyPreferences() {
+      const p = getPreferences();
+      document.documentElement.setAttribute('data-theme', p.theme === 'dark' ? 'dark' : 'light');
+      document.documentElement.style.fontSize = p.fontSize === 'large' ? '18px' : '16px';
+      const mainEl = document.querySelector('main');
+      if (mainEl) {
+        mainEl.classList.remove('p-4', 'p-6', 'p-8', 'gap-4', 'gap-6', 'gap-8');
+        if (p.density === 'compact') mainEl.classList.add('p-4', 'gap-4');
+        else if (p.density === 'spacious') mainEl.classList.add('p-8', 'gap-8');
+        else mainEl.classList.add('p-6', 'gap-6');
+      }
+      const sb = document.getElementById('sidebar');
+      const icon = document.getElementById('collapseIcon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (sb && icon) {
+        if (p.sidebar === 'collapsed') {
+          sb.classList.remove('w-64'); sb.classList.add('w-20');
+          labels.forEach(l => l.classList.add('hidden')); icon.textContent = 'chevron_right';
+        } else {
+          sb.classList.remove('w-20'); sb.classList.add('w-64');
+          labels.forEach(l => l.classList.remove('hidden')); icon.textContent = 'chevron_left';
+        }
+      }
+      document.querySelectorAll('article, table').forEach(el => {
+        el.classList.toggle('border-2', !!p.highBorders);
+      });
+    }
+
+    function openPrefsModal() {
+      const p = getPreferences();
+      document.getElementById('prefTheme').value = p.theme || 'light';
+      document.getElementById('prefDensity').value = p.density || 'normal';
+      document.getElementById('prefFontSize').value = p.fontSize || 'normal';
+      document.getElementById('prefSidebar').value = p.sidebar || 'expanded';
+      document.getElementById('prefBorders').checked = !!p.highBorders;
+      document.getElementById('preferencesModal').classList.remove('hidden');
+    }
+
+    function savePreferences() {
+      const p = {
+        theme: document.getElementById('prefTheme').value,
+        density: document.getElementById('prefDensity').value,
+        fontSize: document.getElementById('prefFontSize').value,
+        sidebar: document.getElementById('prefSidebar').value,
+        highBorders: document.getElementById('prefBorders').checked
+      };
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) {}
+      applyPreferences();
+      document.getElementById('preferencesModal').classList.add('hidden');
+    }
+
+    applyPreferences();
+
+    function getDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { users: [], faculties: [], projects: [], enrollments: [], hourLogs: [], certificates: [] };
+    }
+
+    function saveDB(db) {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    function getCurrentUser() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { id: 0, name: 'Profesor (Sin sesión)', email: 'profesor@up.ac.pa', faculty: 'Sede Coclé' };
+    }
+
+    const currentUser = getCurrentUser();
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('bg-primary-hover');
+        if (b.dataset.tab === tabId) b.classList.add('bg-primary-hover');
+      });
+      const titles = { dashboard: 'Panel Docente', proyectos: 'Mis Proyectos de Labor Social', horas: 'Horas y Evidencias de Estudiantes', avisos: 'Avisos y Mensajería para Estudiantes', perfil: 'Mi Perfil Docente' };
+      document.getElementById('pageTitle').textContent = titles[tabId];
+      const periodEl = document.getElementById('profBannerPeriod');
+      if (periodEl) periodEl.classList.toggle('hidden', tabId !== 'dashboard');
+    }
+
+    function renderProfDashboard() {
+      const db = getDB();
+      const myProjects = db.projects.filter(p => !currentUser.id || p.professorId === currentUser.id);
+      const myProjectTitles = new Set(myProjects.map(p => p.title));
+      const myEnrollments = db.enrollments.filter(e => myProjectTitles.size === 0 || myProjectTitles.has(e.projectTitle));
+      const myLogs = db.hourLogs.filter(h => !currentUser.name || h.professorName === currentUser.name);
+
+      document.getElementById('kpiProjCount').textContent = myProjects.length;
+      document.getElementById('kpiEnrolledCount').textContent = myEnrollments.length;
+      document.getElementById('kpiReportedHours').textContent = myLogs.reduce((s, l) => s + l.hours, 0) + ' h';
+      document.getElementById('kpiPendingEnroll').textContent = myEnrollments.filter(e => e.status !== 'Aprobada').length;
+      document.getElementById('kpiAvailableSeats').textContent = myProjects.reduce((s, p) => s + (p.available || 0), 0);
+
+      const barsEl = document.getElementById('profProjectBars');
+      if (myProjects.length === 0) {
+        barsEl.innerHTML = '<p class="font-body text-body-sm text-on-surface-secondary">Publica tu primer proyecto para ver aquí el avance de cupos.</p>';
+        return;
+      }
+      barsEl.innerHTML = myProjects.slice(0, 5).map(p => {
+        const occupied = Math.max(0, (p.totalSeats || 0) - (p.available || 0));
+        const pct = p.totalSeats ? Math.round((occupied / p.totalSeats) * 100) : 0;
+        return `
+          <div>
+            <div class="flex justify-between text-body-sm mb-1"><span>${p.title}</span><span class="font-label tabular-nums">${occupied} / ${p.totalSeats} cupos</span></div>
+            <div class="w-full h-2.5 bg-surface-secondary rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: ${pct}%"></div></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const icon = document.getElementById('collapseIcon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (sb.classList.contains('w-64')) {
+        sb.classList.remove('w-64'); sb.classList.add('w-20');
+        labels.forEach(l => l.classList.add('hidden')); icon.textContent = 'chevron_right';
+      } else {
+        sb.classList.remove('w-20'); sb.classList.add('w-64');
+        labels.forEach(l => l.classList.remove('hidden')); icon.textContent = 'chevron_left';
+      }
+    }
+
+    function toggleProfileMenu() { document.getElementById('profileMenu').classList.toggle('hidden'); }
+
+    function openProjectModal() {
+      const db = getDB();
+      const facSel = document.getElementById('pFaculty');
+      if (facSel) {
+        const activeFacs = (db.faculties || []).filter(f => f.active !== false);
+        facSel.innerHTML = activeFacs.map(f => `<option value="${f.name}">${f.name}</option>`).join('');
+        if (currentUser.faculty && activeFacs.some(f => f.name === currentUser.faculty)) {
+          facSel.value = currentUser.faculty;
+        }
+        syncProjectCareers();
+      }
+      document.getElementById('projectModal').classList.remove('hidden');
+    }
+
+    function syncProjectCareers() {
+      const db = getDB();
+      const facName = document.getElementById('pFaculty').value;
+      const carSel = document.getElementById('pCareer');
+      if (!carSel) return;
+      const fac = (db.faculties || []).find(f => f.name === facName);
+      const careers = fac && fac.careers ? fac.careers.split(',').map(c => c.trim()).filter(Boolean) : [];
+      carSel.innerHTML = '<option value="">Todas las carreras de la facultad</option>' + careers.map(c => `<option value="${c}">${c}</option>`).join('');
+    }
+
+    function saveProject() {
+      const title = document.getElementById('pTitle').value.trim();
+      if (!title) return;
+      const db = getDB();
+      const facSel = document.getElementById('pFaculty');
+      const carSel = document.getElementById('pCareer');
+      const faculty = (facSel && facSel.value) || currentUser.faculty || 'Sede Coclé';
+      const targetCareer = (carSel && carSel.value) || '';
+      db.projects.unshift({
+        id: Date.now(),
+        title,
+        professorId: currentUser.id,
+        professorName: currentUser.name,
+        faculty,
+        targetCareer,
+        place: document.getElementById('pPlace').value.trim() || 'CRU Coclé',
+        mode: 'Presencial',
+        schedule: 'Por definir',
+        totalSeats: Number(document.getElementById('pSeats').value),
+        available: Number(document.getElementById('pSeats').value),
+        hours: Number(document.getElementById('pHours').value),
+        status: 'Activo'
+      });
+      saveDB(db);
+      document.getElementById('pTitle').value = '';
+      document.getElementById('projectModal').classList.add('hidden');
+      renderProjects();
+      renderProfDashboard();
+    }
+
+    function togglePause(id) {
+      const db = getDB();
+      const p = db.projects.find(x => x.id === id);
+      if (p) p.status = p.status === 'Pausado' ? 'Activo' : 'Pausado';
+      saveDB(db);
+      renderProjects();
+      renderProfDashboard();
+    }
+
+    function renderProjects() {
+      const db = getDB();
+      const myProjects = db.projects.filter(p => !currentUser.id || p.professorId === currentUser.id);
+      const grid = document.getElementById('projectsGrid');
+      if (myProjects.length === 0) {
+        grid.innerHTML = `<article class="col-span-full bg-surface border border-outline rounded-md p-8 text-center"><p class="font-body text-body-md text-on-surface-secondary">Aún no has publicado proyectos. Haz clic en "Publicar proyecto" para crear el primero.</p></article>`;
+        return;
+      }
+      grid.innerHTML = myProjects.map(p => {
+        const badgeClass = p.status === 'Activo' ? 'bg-validated-container text-on-validated-container' : p.status === 'Lleno' ? 'bg-rejected-container text-on-rejected-container' : 'bg-pending-container text-on-pending-container';
+        return `
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center justify-between gap-2">
+                <span class="px-2.5 py-0.5 rounded-full font-label text-label-sm ${badgeClass}">${p.status}</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">${p.hours} h otorgadas</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface">${p.title}</h3>
+              <p class="font-body text-body-sm text-on-surface-secondary">${p.faculty}${p.targetCareer ? ' · ' + p.targetCareer : ' · Todas las carreras'}</p>
+              <p class="font-body text-label-sm text-on-surface-secondary">${p.place} · Presencial</p>
+            </div>
+            <footer class="pt-3 border-t border-outline flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm text-on-surface tabular-nums">Cupos: ${p.available} / ${p.totalSeats}</span>
+              <div class="flex gap-2">
+                <button type="button" onclick="togglePause(${p.id})" class="px-3 py-1.5 rounded border border-outline text-on-surface font-label text-label-sm hover:bg-surface-secondary cursor-pointer">${p.status === 'Pausado' ? 'Reanudar' : 'Pausar'}</button>
+                <button type="button" onclick="switchTab('horas')" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover cursor-pointer">Ver registro</button>
+              </div>
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function approveStudent(enrollId) {
+      const db = getDB();
+      const s = db.enrollments.find(e => e.id === enrollId);
+      if (s) s.status = 'Aprobada';
+      saveDB(db);
+      renderEnrolled();
+      renderProfDashboard();
+    }
+
+    function renderEnrolled() {
+      renderProfEvidences();
+    }
+
+    function normalizeTextProf(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function getRequiredHoursForStudentProf(db, studentId, facultyName) {
+      const st = (db.users || []).find(u => u.id === studentId);
+      if (st && Number(st.requiredHours)) return Number(st.requiredHours);
+      const career = (st && st.career ? st.career : '').trim();
+      if (career) {
+        if (db.careerHours && Number(db.careerHours[career])) return Number(db.careerHours[career]);
+        const levels = Array.isArray(db.degreeLevels)
+          ? db.degreeLevels
+          : [
+              { name: 'Técnico', hours: (db.hourRules && Number(db.hourRules.tecnico)) || 65 },
+              { name: 'Licenciatura', hours: (db.hourRules && Number(db.hourRules.licenciatura)) || 130 },
+              { name: 'Ingeniería', hours: (db.hourRules && Number(db.hourRules.licenciatura)) || 130 },
+              { name: 'Profesorado', hours: (db.hourRules && Number(db.hourRules.licenciatura)) || 130 }
+            ];
+        const norm = normalizeTextProf(career);
+        for (const lvl of levels) {
+          const lvlNorm = normalizeTextProf(lvl.name);
+          if (lvlNorm && (norm.includes(lvlNorm) || (lvlNorm.startsWith('lic') && norm.includes('lic.')))) {
+            return Number(lvl.hours) || 130;
+          }
+        }
+      }
+      const fac = (db.faculties || []).find(f => f.name === facultyName);
+      const rules = db.hourRules || { tecnico: 65, licenciatura: 130 };
+      if (fac && Number(fac.requiredHours)) return Number(fac.requiredHours);
+      if (facultyName === 'Odontología') return Number(rules.tecnico) || 65;
+      return Number(rules.licenciatura) || 130;
+    }
+
+    function renderProfEvidences() {
+      const db = getDB();
+      const tbody = document.getElementById('profEvidenceBody');
+      if (!tbody) return;
+      const logs = (db.hourLogs || []).slice().reverse();
+      const emptyEnrolls = (db.enrollments || []).filter(e =>
+        !(db.hourLogs || []).some(h => h.studentId === e.studentId && h.projectTitle === e.projectTitle)
+      );
+      if (logs.length === 0 && emptyEnrolls.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="6" class="px-4 py-6 text-center font-body text-body-sm text-on-surface-secondary">No hay estudiantes inscritos ni evidencias enviadas todavía.</td></tr>';
+        return;
+      }
+      const logRows = logs.map(l => {
+        const studentLogs = (db.hourLogs || []).filter(h => h.studentId === l.studentId);
+        const totalStudentHours = studentLogs.reduce((sum, h) => sum + (Number(h.hours) || 0), 0);
+        const reqHours = getRequiredHoursForStudentProf(db, l.studentId, l.faculty);
+        const badge = l.status === 'Validado'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-validated-container text-on-validated-container font-label text-label-sm">Validado por Admin</span>'
+          : l.status === 'Pendiente'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-pending-container text-on-pending-container font-label text-label-sm">Enviado a Admin</span>'
+          : l.status === 'Rechazado'
+          ? '<span class="px-2.5 py-0.5 rounded-full bg-rejected-container text-on-rejected-container font-label text-label-sm">Rechazado</span>'
+          : '<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Enviado por estudiante</span>';
+        const evLink = l.evidenceDataUrl
+          ? `<button type="button" onclick="viewProfEvidence(${l.id})" class="inline-flex items-center gap-1 font-mono text-label-sm text-primary underline cursor-pointer"><span class="material-symbols-outlined text-[15px]">download</span><span>${l.evidence || 'evidencia.pdf'}</span></button>`
+          : `<span class="font-mono text-label-sm text-on-surface-secondary">${l.evidence || '—'}</span>`;
+        const actions = l.status === 'Enviado a Profesor'
+          ? `<button type="button" onclick="validateAndForwardToAdmin(${l.id})" class="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover cursor-pointer">Enviar a Admin para validación</button>`
+          : `<span class="font-body text-label-sm text-on-surface-secondary">${l.status === 'Pendiente' ? 'En revisión Admin' : l.status}</span>`;
+        return `
+          <tr class="hover:bg-surface-secondary">
+            <td class="px-4 py-3.5"><p class="font-body text-body-md text-on-surface">${l.studentName}</p><p class="font-mono text-mono-md text-on-surface-secondary">${l.cedula || ''}</p></td>
+            <td class="px-4 py-3.5"><p class="font-body text-body-sm text-on-surface">${l.projectTitle}</p>${l.description ? `<p class="font-body text-label-sm text-on-surface-secondary">${l.description}</p>` : ''}</td>
+            <td class="px-4 py-3.5">${evLink}</td>
+            <td class="px-4 py-3.5"><p class="font-label text-label-lg text-on-surface tabular-nums">${l.hours} h</p><p class="font-body text-label-sm text-on-surface-secondary tabular-nums">Acum: ${totalStudentHours} / ${reqHours} h</p></td>
+            <td class="px-4 py-3.5">${badge}</td>
+            <td class="px-4 py-3.5">${actions}</td>
+          </tr>
+        `;
+      }).join('');
+      const enrollRows = emptyEnrolls.map(e => {
+        const reqHours = getRequiredHoursForStudentProf(db, e.studentId, e.faculty);
+        return `
+          <tr class="hover:bg-surface-secondary">
+            <td class="px-4 py-3.5"><p class="font-body text-body-md text-on-surface">${e.studentName}</p><p class="font-mono text-mono-md text-on-surface-secondary">${e.cedula || ''}</p></td>
+            <td class="px-4 py-3.5"><p class="font-body text-body-sm text-on-surface">${e.projectTitle}</p></td>
+            <td class="px-4 py-3.5"><span class="font-body text-label-sm text-on-surface-secondary">Sin envíos</span></td>
+            <td class="px-4 py-3.5"><p class="font-label text-label-lg text-on-surface-secondary tabular-nums">0 / ${reqHours} h</p></td>
+            <td class="px-4 py-3.5"><span class="px-2.5 py-0.5 rounded-full bg-surface-secondary border border-outline font-label text-label-sm text-on-surface-secondary">Inscrito</span></td>
+            <td class="px-4 py-3.5"><span class="font-body text-label-sm text-on-surface-secondary">Esperando evidencia</span></td>
+          </tr>
+        `;
+      }).join('');
+      tbody.innerHTML = logRows + enrollRows;
+    }
+
+    function viewProfEvidence(logId) {
+      const db = getDB();
+      const l = (db.hourLogs || []).find(x => x.id === logId);
+      if (!l || !l.evidenceDataUrl) return;
+      const a = document.createElement('a');
+      a.href = l.evidenceDataUrl;
+      a.download = l.evidence || 'evidencia.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function validateAndForwardToAdmin(logId) {
+      const db = getDB();
+      const l = (db.hourLogs || []).find(x => x.id === logId);
+      if (l) {
+        l.status = 'Pendiente';
+        l.professorName = currentUser.name;
+        db.adminNotifications = db.adminNotifications || [];
+        db.adminNotifications.unshift({
+          id: Date.now() + 1,
+          role: 'profesor',
+          professorName: currentUser.name || 'Profesor',
+          studentName: l.studentName,
+          projectTitle: l.projectTitle,
+          hours: l.hours,
+          date: new Date().toLocaleDateString('es-PA'),
+          read: false
+        });
+        saveDB(db);
+      }
+      renderEnrolled();
+      renderProfDashboard();
+    }
+
+    function getProfConsolidatedExcelRows(db) {
+      const map = new Map();
+      (db.enrollments || []).forEach(e => {
+        const key = String(e.studentId || e.cedula || e.studentName || '');
+        if (!map.has(key)) {
+          map.set(key, {
+            studentName: e.studentName || 'Estudiante',
+            cedula: e.cedula || '—',
+            projects: new Set(),
+            enrollStatus: e.status || 'Pendiente',
+            totalHours: 0,
+            lastStatus: 'Sin enviar'
+          });
+        }
+        const entry = map.get(key);
+        if (e.projectTitle) entry.projects.add(e.projectTitle);
+        const logs = (db.hourLogs || []).filter(h => h.studentId === e.studentId && h.projectTitle === e.projectTitle);
+        entry.totalHours += logs.reduce((s, l) => s + (Number(l.hours) || 0), 0);
+        if (logs.length) entry.lastStatus = logs[logs.length - 1].status;
+      });
+      return Array.from(map.values()).map(r => ({
+        ...r,
+        projectsText: Array.from(r.projects).join(', ') || '—'
+      }));
+    }
+
+    function openExcelReportModal() {
+      const db = getDB();
+      document.getElementById('excelMetaDate').textContent = 'Generado: ' + new Date().toLocaleDateString('es-PA');
+      document.getElementById('excelCopyFeedback').classList.add('hidden');
+      const tbody = document.getElementById('excelPreviewBody');
+      const rows = getProfConsolidatedExcelRows(db);
+      if (!rows.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center font-body text-body-sm text-on-surface-secondary">No hay estudiantes inscritos todavía para incluir en el reporte.</td></tr>';
+        document.getElementById('excelTotalHours').textContent = '0 h';
+        document.getElementById('excelTotalCount').textContent = '0 estudiantes';
+      } else {
+        let total = 0;
+        tbody.innerHTML = rows.map((r, i) => {
+          total += r.totalHours;
+          return `
+            <tr class="${i % 2 === 1 ? 'bg-surface-secondary/50' : 'bg-surface'}">
+              <td class="px-3 py-2 border-r border-outline font-mono text-label-sm text-on-surface-secondary text-center">${i + 1}</td>
+              <td class="px-3 py-2 border-r border-outline font-body text-body-sm text-on-surface font-medium">${r.studentName}</td>
+              <td class="px-3 py-2 border-r border-outline font-mono text-mono-md text-on-surface-secondary">${r.cedula}</td>
+              <td class="px-3 py-2 border-r border-outline font-body text-body-sm text-on-surface">${r.projectsText}</td>
+              <td class="px-3 py-2 border-r border-outline font-body text-body-sm text-on-surface-secondary">${r.enrollStatus}</td>
+              <td class="px-3 py-2 border-r border-outline font-label text-body-sm text-primary text-right tabular-nums font-semibold">${r.totalHours} h</td>
+              <td class="px-3 py-2 font-label text-label-sm text-on-surface">${r.lastStatus}</td>
+            </tr>
+          `;
+        }).join('');
+        document.getElementById('excelTotalHours').textContent = total + ' h';
+        document.getElementById('excelTotalCount').textContent = rows.length + (rows.length === 1 ? ' estudiante' : ' estudiantes');
+      }
+      document.getElementById('excelReportModal').classList.remove('hidden');
+    }
+
+    function copyExcelTSV() {
+      const db = getDB();
+      const rows = getProfConsolidatedExcelRows(db);
+      const tsvLines = [
+        'UNIVERSIDAD DE PANAMÁ · CRU COCLÉ — REPORTE DOCENTE DE LABOR SOCIAL',
+        'Estudiante\tCédula\tProyectos\tInscripción\tHoras Totales\tEstado'
+      ];
+      let total = 0;
+      const htmlRows = rows.map((r, i) => {
+        total += r.totalHours;
+        tsvLines.push(`${r.studentName}\t${r.cedula}\t${r.projectsText}\t${r.enrollStatus}\t${r.totalHours}\t${r.lastStatus}`);
+        const bg = i % 2 === 1 ? '#f8fafc' : '#ffffff';
+        return `<tr style="background:${bg};"><td style="border:1px solid #cbd5e1;padding:6px 10px;text-align:center;">${i + 1}</td><td style="border:1px solid #cbd5e1;padding:6px 10px;font-weight:600;">${r.studentName}</td><td style="border:1px solid #cbd5e1;padding:6px 10px;">${r.cedula}</td><td style="border:1px solid #cbd5e1;padding:6px 10px;">${r.projectsText}</td><td style="border:1px solid #cbd5e1;padding:6px 10px;">${r.enrollStatus}</td><td style="border:1px solid #cbd5e1;padding:6px 10px;text-align:right;font-weight:700;color:#0f2b5b;">${r.totalHours} h</td><td style="border:1px solid #cbd5e1;padding:6px 10px;">${r.lastStatus}</td></tr>`;
+      }).join('');
+      tsvLines.push(`TOTAL GENERAL\t\t\t\t${total}\t${rows.length} estudiantes`);
+
+      const richTable = document.createElement('div');
+      richTable.style.position = 'fixed';
+      richTable.style.left = '-9999px';
+      richTable.innerHTML = `<table style="border-collapse:collapse;font-family:Arial,sans-serif;font-size:12px;">
+        <thead>
+          <tr><th colspan="7" style="background:#0f2b5b;color:#ffffff;padding:10px;text-align:left;font-size:14px;">UNIVERSIDAD DE PANAMÁ · CRU COCLÉ — REPORTE DOCENTE DE HORAS</th></tr>
+          <tr style="background:#e2e8f0;color:#0f172a;">
+            <th style="border:1px solid #cbd5e1;padding:6px 10px;">#</th>
+            <th style="border:1px solid #cbd5e1;padding:6px 10px;">Estudiante</th>
+            <th style="border:1px solid #cbd5e1;padding:6px 10px;">Cédula</th>
+            <th style="border:1px solid #cbd5e1;padding:6px 10px;">Proyectos</th>
+            <th style="border:1px solid #cbd5e1;padding:6px 10px;">Inscripción</th>
+            <th style="border:1px solid #cbd5e1;padding:6px 10px;text-align:right;">Horas Totales</th>
+            <th style="border:1px solid #cbd5e1;padding:6px 10px;">Estado</th>
+          </tr>
+        </thead>
+        <tbody>${htmlRows}</tbody>
+        <tfoot>
+          <tr style="background:#f1f5f9;font-weight:700;">
+            <td colspan="5" style="border:1px solid #cbd5e1;padding:8px 10px;">TOTAL GENERAL DE HORAS SUMADAS</td>
+            <td style="border:1px solid #cbd5e1;padding:8px 10px;text-align:right;color:#0f2b5b;">${total} h</td>
+            <td style="border:1px solid #cbd5e1;padding:8px 10px;">${rows.length} estudiantes</td>
+          </tr>
+        </tfoot>
+      </table>`;
+      document.body.appendChild(richTable);
+      let copied = false;
+      try {
+        const range = document.createRange();
+        range.selectNodeContents(richTable);
+        const sel = window.getSelection();
+        sel.removeAllRanges();
+        sel.addRange(range);
+        copied = document.execCommand('copy');
+        sel.removeAllRanges();
+      } catch (err) {}
+      document.body.removeChild(richTable);
+      if (!copied && navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(tsvLines.join('\n')).catch(() => {});
+      }
+      document.getElementById('excelCopyFeedback').classList.remove('hidden');
+    }
+
+    function getInitials(name) {
+      return (name || 'PR').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'PR';
+    }
+
+    function syncProfProfileUI() {
+      const db = getDB();
+      const fresh = db.users.find(u => (currentUser.id && u.id === currentUser.id) || (currentUser.email && u.email === currentUser.email));
+      if (fresh) Object.assign(currentUser, fresh);
+
+      const initials = getInitials(currentUser.name);
+      const avatarBtn = document.querySelector('[aria-label="Menú de perfil"] span');
+      if (avatarBtn) avatarBtn.textContent = initials;
+      const menuName = document.querySelector('#profileMenu p.font-label');
+      const menuEmail = document.querySelector('#profileMenu p.font-body');
+      if (menuName) menuName.textContent = currentUser.name;
+      if (menuEmail) menuEmail.textContent = currentUser.email;
+
+      document.getElementById('profHeaderSub').textContent = 'Portal Docente · ' + (currentUser.faculty || 'Sede Coclé');
+      document.getElementById('profAvatarBig').textContent = initials;
+      document.getElementById('profDisplayName').textContent = currentUser.name || 'Profesor';
+      document.getElementById('profDisplayEmail').textContent = currentUser.email || '';
+      document.getElementById('profDisplayFac').textContent = currentUser.faculty || 'Sede Coclé';
+
+      const facSelect = document.getElementById('profFacultyInput');
+      if (facSelect) {
+        const facs = db.faculties && db.faculties.length ? db.faculties.filter(f => f.active !== false).map(f => f.name) : [];
+        if (currentUser.faculty && !facs.includes(currentUser.faculty)) facs.unshift(currentUser.faculty);
+        facSelect.innerHTML = facs.map(f => `<option value="${f}">${f}</option>`).join('');
+        if (currentUser.faculty) facSelect.value = currentUser.faculty;
+      }
+      document.getElementById('profNameInput').value = currentUser.name || '';
+      document.getElementById('profEmailInput').value = currentUser.email || '';
+      document.getElementById('profCedulaInput').value = currentUser.cedula || '';
+      document.getElementById('profBioInput').value = currentUser.bio || '';
+      document.getElementById('profPasswordInput').value = currentUser.password || '';
+    }
+
+    function toggleProfilePass(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ico = document.getElementById(iconId);
+      if (!inp || !ico) return;
+      if (inp.type === 'password') { inp.type = 'text'; ico.textContent = 'visibility_off'; }
+      else { inp.type = 'password'; ico.textContent = 'visibility'; }
+    }
+
+    function saveProfProfile(e) {
+      e.preventDefault();
+      const db = getDB();
+      const name = document.getElementById('profNameInput').value.trim();
+      const email = document.getElementById('profEmailInput').value.trim().toLowerCase();
+      if (!email.endsWith('@up.ac.pa')) {
+        alert('El correo institucional debe terminar en @up.ac.pa');
+        return;
+      }
+      const cedula = document.getElementById('profCedulaInput').value.trim();
+      const facEl = document.getElementById('profFacultyInput');
+      const faculty = facEl ? facEl.value : (currentUser.faculty || '');
+      const bio = document.getElementById('profBioInput').value.trim();
+      const password = document.getElementById('profPasswordInput').value;
+
+      let idx = db.users.findIndex(u => (currentUser.id && u.id === currentUser.id) || (currentUser.email && u.email === currentUser.email));
+      if (idx >= 0) {
+        db.users[idx] = { ...db.users[idx], name, email, cedula, faculty, bio, ...(password ? { password } : {}) };
+        Object.assign(currentUser, db.users[idx]);
+      } else {
+        const newUser = { id: currentUser.id || Date.now(), name, cedula, email, role: 'profesor', faculty, bio, password: password || '123456', active: true };
+        db.users.push(newUser);
+        Object.assign(currentUser, newUser);
+      }
+      saveDB(db);
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser)); } catch (err) {}
+      syncProfProfileUI();
+      document.getElementById('profSavedMsg').classList.remove('hidden');
+    }
+
+    function toggleProfMsgMenu() {
+      document.getElementById('profMsgMenu').classList.toggle('hidden');
+      renderProfMessages();
+    }
+
+    function markProfMsgsRead() {
+      const db = getDB();
+      (db.announcements || []).forEach(a => {
+        if (a.audience === 'profesores' || a.audience === 'ambos') {
+          a.readByProf = true;
+        }
+      });
+      saveDB(db);
+      renderProfMessages();
+    }
+
+    function renderProfMessages() {
+      const db = getDB();
+      const msgs = (db.announcements || []).filter(a => a.audience === 'profesores' || a.audience === 'ambos');
+      const unread = msgs.filter(a => !a.readByProf).length;
+      const badge = document.getElementById('profMsgBadge');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      const listEl = document.getElementById('profMsgList');
+      if (msgs.length === 0) {
+        listEl.innerHTML = '<p class="px-4 py-4 font-body text-body-sm text-on-surface-secondary text-center">No hay avisos nuevos de Administración.</p>';
+        return;
+      }
+      listEl.innerHTML = msgs.slice(0, 15).map(m => `
+        <div class="px-4 py-3 ${m.readByProf ? 'bg-surface' : 'bg-primary-container/25'}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px]">${m.audience === 'ambos' ? 'General' : 'Solo Profesores'}</span>
+            <span class="font-mono text-[11px] text-on-surface-secondary">${m.date || ''}</span>
+          </div>
+          <p class="font-label text-label-sm text-on-surface">${m.title}</p>
+          <p class="font-body text-body-sm text-on-surface-secondary mt-0.5">${m.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function sendProfAnnouncement(e) {
+      e.preventDefault();
+      const title = document.getElementById('profMsgTitle').value.trim();
+      const body = document.getElementById('profMsgBody').value.trim();
+      if (!title || !body) return;
+      const db = getDB();
+      db.announcements = db.announcements || [];
+      db.announcements.unshift({
+        id: Date.now(),
+        audience: 'estudiantes',
+        sender: currentUser.name || 'Profesor',
+        senderRole: 'profesor',
+        title,
+        body,
+        date: new Date().toLocaleDateString('es-PA'),
+        readByProf: true,
+        readByEst: false
+      });
+      saveDB(db);
+      document.getElementById('profMsgForm').reset();
+      const fb = document.getElementById('profMsgSentFeedback');
+      if (fb) { fb.classList.remove('hidden'); setTimeout(() => fb.classList.add('hidden'), 3000); }
+      renderProfSentMessages();
+    }
+
+    function renderProfSentMessages() {
+      const db = getDB();
+      const listEl = document.getElementById('profSentMsgsList');
+      if (!listEl) return;
+      const msgs = (db.announcements || []).filter(a => a.audience === 'estudiantes');
+      if (msgs.length === 0) {
+        listEl.innerHTML = '<p class="font-body text-body-sm text-on-surface-secondary">No hay avisos enviados a estudiantes todavía.</p>';
+        return;
+      }
+      listEl.innerHTML = msgs.slice(0, 15).map(m => `
+        <div class="border border-outline rounded-md p-4 bg-surface-secondary/50 flex flex-col gap-1.5">
+          <div class="flex items-center justify-between gap-2">
+            <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">${m.sender || 'Docente'} · Solo Estudiantes</span>
+            <span class="font-mono text-label-sm text-on-surface-secondary">${m.date || ''}</span>
+          </div>
+          <p class="font-headline text-title-md text-on-surface">${m.title}</p>
+          <p class="font-body text-body-sm text-on-surface-secondary">${m.body}</p>
+        </div>
+      `).join('');
+    }
+
+    function syncProfPeriod() {
+      const db = getDB();
+      const period = db.academicPeriod || { year: '2026', term: 'II Semestre' };
+      const el = document.getElementById('profBannerPeriod');
+      if (el) el.textContent = `Portal Profesor · CRU Coclé · ${period.year} · ${period.term}`;
+    }
+
+    window.addEventListener('storage', function(ev) {
+      if (ev.key === DB_KEY) {
+        syncProfPeriod();
+        syncProfProfileUI();
+        renderProfDashboard();
+        renderProjects();
+        renderEnrolled();
+        renderProfMessages();
+        renderProfSentMessages();
+      }
+    });
+
+    syncProfPeriod();
+    syncProfProfileUI();
+    renderProfDashboard();
+    renderProjects();
+    renderEnrolled();
+    renderProfMessages();
+    renderProfSentMessages();
+  </script>
+
+
+</body></html>

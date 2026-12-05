@@ -1,0 +1,1189 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portal Estudiante — UP Labor Social – Sede Coclé</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce90c385038ca6b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D6B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0B2E52',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C39',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-secondary': '#F4F6F8',
+        'on-surface-secondary': '#555555',
+        'outline': '#E2E6EA',
+        'surface-dark-menu': '#222222',
+        'on-surface-dark-menu': '#FFFFFF',
+        'validated': '#2E9E5B',
+        'validated-container': '#C3FFCE',
+        'on-validated-container': '#00210D',
+        'pending': '#F2A33A',
+        'pending-container': '#FFEEDF',
+        'on-pending-container': '#472A00',
+        'rejected': '#D64545',
+        'rejected-container': '#FFEDEB',
+        'on-rejected-container': '#68000C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    html[data-theme="dark"] body { background-color: #0f172a; color: #f1f5f9; }
+    html[data-theme="dark"] header,
+    html[data-theme="dark"] .bg-surface { background-color: #1e293b; color: #f1f5f9; }
+    html[data-theme="dark"] .bg-surface-secondary { background-color: #0f172a; }
+    html[data-theme="dark"] .border-outline { border-color: #334155; }
+    html[data-theme="dark"] .text-on-surface { color: #f1f5f9; }
+    html[data-theme="dark"] .text-on-surface-secondary { color: #94a3b8; }
+    html[data-theme="dark"] header .text-primary,
+    html[data-theme="dark"] main .text-primary { color: #93c5fd; }
+    html[data-theme="dark"] input,
+    html[data-theme="dark"] select,
+    html[data-theme="dark"] textarea { background-color: #0f172a; color: #f1f5f9; border-color: #475569; }
+  </style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body min-h-screen flex">
+
+  <!-- Barra lateral fija azul marino -->
+  <aside id="sidebar" class="w-64 bg-primary text-on-primary sticky top-0 h-screen z-40 flex flex-col justify-between shrink-0">
+    <div>
+      <div class="h-16 px-5 flex items-center gap-3 border-b border-primary-hover">
+        <div class="w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center font-headline text-title-md shrink-0">UP</div>
+        <div class="sidebar-label overflow-hidden">
+          <p class="font-headline text-label-lg text-on-primary leading-tight">UP Labor Social</p>
+          <p class="font-body text-label-sm text-primary-container">Sede Coclé</p>
+        </div>
+      </div>
+
+      <button type="button" onclick="toggleSidebar()" aria-label="Colapsar barra lateral" class="hidden lg:flex absolute -right-3.5 top-24 w-7 h-7 rounded-full bg-surface border border-outline text-primary shadow-md items-center justify-center hover:bg-primary-container cursor-pointer z-40">
+        <span id="collapseIcon" class="material-symbols-outlined text-[16px]">chevron_left</span>
+      </button>
+
+      <nav aria-label="Navegación Estudiante" class="p-3 flex flex-col gap-1">
+        <button type="button" onclick="switchTab(&#39;dashboard&#39;)" data-tab="dashboard" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0">dashboard</span>
+          <span class="sidebar-label">Dashboard</span>
+        </button>
+        <button type="button" onclick="switchTab(&#39;catalogo&#39;)" data-tab="catalogo" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0">explore</span>
+          <span class="sidebar-label">Catálogo de proyectos</span>
+        </button>
+        <button type="button" onclick="switchTab(&#39;historial&#39;)" data-tab="historial" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0">history</span>
+          <span class="sidebar-label">Inscripciones y horas</span>
+        </button>
+        <button type="button" onclick="switchTab(&#39;certificado&#39;)" data-tab="certificado" class="nav-btn w-full flex items-center gap-3 px-3.5 py-2.5 rounded hover:bg-primary-hover text-on-primary font-label text-label-lg transition-colors cursor-pointer">
+          <span class="material-symbols-outlined text-[20px] shrink-0">workspace_premium</span>
+          <span class="sidebar-label">Certificado y archivos</span>
+        </button>
+      </nav>
+    </div>
+  </aside>
+
+  <div class="flex-1 flex flex-col min-w-0">
+
+    <!-- Header blanco -->
+    <header class="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4">
+      <div class="flex-1 text-center">
+        <span id="estHeaderSub" class="font-headline text-title-md text-primary">Portal Estudiante · Sede Coclé</span>
+      </div>
+      <div class="flex items-center gap-2 relative">
+        <button type="button" aria-label="Buscar" class="w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">search</span></button>
+        <button type="button" aria-label="Notificaciones" class="relative w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-validated"></span></button>
+        <button type="button" onclick="toggleEstMsgMenu()" aria-label="Mensajes" class="relative w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer">
+          <span class="material-symbols-outlined text-[20px]">chat_bubble_outline</span>
+          <span id="estMsgBadge" class="hidden absolute top-1 right-1 min-w-4 h-4 px-1 rounded-full bg-primary text-on-primary font-label text-[10px] flex items-center justify-center tabular-nums">0</span>
+        </button>
+        <div id="estMsgMenu" class="hidden absolute right-12 top-14 w-80 rounded-md bg-surface border border-outline shadow-xl py-2 z-50">
+          <div class="px-4 py-2.5 border-b border-outline flex items-center justify-between gap-2">
+            <span class="font-label text-label-lg text-on-surface">Avisos de Administración</span>
+            <button type="button" onclick="markEstMsgsRead()" class="font-label text-label-sm text-primary hover:underline cursor-pointer">Marcar leídos</button>
+          </div>
+          <div id="estMsgList" class="divide-y divide-outline max-h-80 overflow-y-auto"></div>
+        </div>
+
+        <button type="button" onclick="toggleProfileMenu()" aria-label="Menú de perfil" class="ml-2 w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center hover:bg-primary-hover cursor-pointer">
+          <span id="estAvatarInit">VC</span>
+        </button>
+
+        <div id="profileMenu" class="hidden absolute right-0 top-14 w-64 rounded-md bg-surface-dark-menu text-on-surface-dark-menu shadow-xl py-2 z-50">
+          <div class="px-4 py-3 border-b border-on-surface-secondary/30">
+            <p id="estMenuName" class="font-label text-label-lg text-on-surface-dark-menu">Estudiante</p>
+            <p id="estMenuEmail" class="font-body text-body-sm text-outline">estudiante@up.ac.pa</p>
+          </div>
+          <a href="#" onclick="switchTab(&#39;perfil&#39;); toggleProfileMenu();" class="flex items-center gap-3 px-4 py-2 text-body-sm hover:bg-primary"><span class="material-symbols-outlined text-[18px]">person</span>Perfil</a>
+          <a href="#" onclick="openPrefsModal(); toggleProfileMenu();" class="flex items-center gap-3 px-4 py-2 text-body-sm hover:bg-primary"><span class="material-symbols-outlined text-[18px]">tune</span>Preferencias</a>
+          <div class="mt-1 pt-1 border-t border-on-surface-secondary/30">
+            <a href="../login/LoginInstitucional.html" class="flex items-center gap-3 px-4 py-2 text-body-sm text-rejected-container hover:bg-rejected"><span class="material-symbols-outlined text-[18px]">logout</span>Cerrar sesión</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Banner curvo -->
+    <div class="bg-primary text-on-primary px-6 pt-6 pb-8 rounded-b-xl">
+      <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p id="estBannerMeta" class="font-label text-label-sm text-primary-container uppercase tracking-wide">Cédula Pendiente · CRU Coclé</p>
+          <h1 id="pageTitle" class="font-headline text-display-lg text-on-primary mt-1">Panel de Estudiante</h1>
+          <div class="w-16 h-1 bg-surface rounded-full mt-2"></div>
+        </div>
+        <div id="estProgressBox" class="bg-primary-hover rounded-md px-4 py-2.5 flex items-center gap-3">
+          <span class="font-label text-label-sm text-primary-container">Progreso total:</span>
+          <span id="estBannerProgress" class="font-headline text-headline-md text-on-primary tabular-nums">0% (0 h / 130 h)</span>
+        </div>
+      </div>
+    </div>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-6 flex flex-col gap-6">
+
+      <!-- TAB 0: DASHBOARD ESTUDIANTE -->
+      <section id="tab-dashboard" class="tab-panel flex flex-col gap-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-1">
+            <span class="font-body text-body-sm text-on-surface-secondary">Horas validadas</span>
+            <p id="estKpiValidated" class="font-headline text-headline-lg text-on-validated-container tabular-nums">0 h</p>
+            <span class="font-label text-label-sm text-on-validated-container bg-validated-container px-2 py-0.5 rounded-full self-start">Aprobadas por Admin</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-1">
+            <span class="font-body text-body-sm text-on-surface-secondary">Pendientes de validación</span>
+            <p id="estKpiPending" class="font-headline text-headline-lg text-on-pending-container tabular-nums">0 h</p>
+            <span class="font-label text-label-sm text-on-pending-container bg-pending-container px-2 py-0.5 rounded-full self-start">Reportadas por profesor</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col gap-1">
+            <span class="font-body text-body-sm text-on-surface-secondary">Horas faltantes</span>
+            <p id="estKpiRemaining" class="font-headline text-headline-lg text-primary tabular-nums">80 h</p>
+            <span id="estReqTotalLabel" class="font-label text-label-sm text-on-surface-secondary">Requisito total: 80 h</span>
+          </article>
+          <article class="bg-surface border border-outline rounded-md p-5 shadow-sm flex flex-col justify-between gap-2">
+            <div class="flex justify-between items-center">
+              <span class="font-body text-body-sm text-on-surface-secondary">Avance del requisito</span>
+              <span id="estKpiPct" class="font-label text-label-lg text-primary tabular-nums">0%</span>
+            </div>
+            <div class="w-full h-3 bg-surface-secondary rounded-full overflow-hidden">
+              <div id="estKpiBar" class="h-full bg-validated rounded-full" style="width: 0%"></div>
+            </div>
+            <span id="estCertReqLabel" class="font-body text-label-sm text-on-surface-secondary">Certificado habilitado al llegar a 80 h</span>
+          </article>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <article class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Horas acumuladas por proyecto</h2>
+              <div class="w-10 h-1 bg-primary rounded-full mt-1.5"></div>
+            </div>
+            <div id="estProjectBars" class="flex flex-col gap-3"></div>
+          </article>
+
+          <article class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+            <div>
+              <h2 class="font-headline text-headline-md text-on-surface">Avance mensual de horas (2026)</h2>
+              <div class="w-10 h-1 bg-primary rounded-full mt-1.5"></div>
+            </div>
+            <div class="flex-1 flex items-end justify-between gap-3 pt-6 pb-2 min-h-[180px]">
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary-container rounded-t h-12"></div><span class="text-label-sm text-on-surface-secondary">Jul</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary-container rounded-t h-16"></div><span class="text-label-sm text-on-surface-secondary">Ago</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary rounded-t h-24"></div><span class="text-label-sm text-on-surface-secondary">Sep</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-primary rounded-t h-36"></div><span class="text-label-sm text-on-surface-secondary">Oct</span></div>
+              <div class="flex-1 flex flex-col items-center gap-2"><div class="w-full bg-validated rounded-t h-32"></div><span class="text-label-sm text-on-surface font-semibold">Nov</span></div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- TAB 1: CATÁLOGO DE PROYECTOS -->
+      <section id="tab-catalogo" class="tab-panel hidden flex flex-col gap-5">
+        <div class="bg-surface border border-outline rounded-md p-4 shadow-sm flex flex-wrap items-center gap-3">
+          <label class="inline-flex items-center gap-2 cursor-pointer">
+            <input type="checkbox" id="onlyAvailable" onchange="renderCatalog()" class="rounded border-outline text-primary focus:ring-primary">
+            <span class="font-body text-body-sm text-on-surface">Solo con cupos disponibles</span>
+          </label>
+        </div>
+        <div id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      </section>
+
+      <!-- TAB 2: MIS INSCRIPCIONES E HISTORIAL -->
+      <section id="tab-historial" class="tab-panel hidden flex flex-col gap-6">
+        <article class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Enviar evidencia de proyecto al profesor</h2>
+            <div class="w-10 h-1 bg-primary rounded-full mt-1.5 mb-2"></div>
+            <p class="font-body text-body-sm text-on-surface-secondary">Sube tu comprobante o evidencia en PDF o imagen para que el profesor la valide y la envíe a Administración.</p>
+          </div>
+          <form id="studentEvidenceForm" onsubmit="sendStudentEvidence(event)" class="grid grid-cols-1 md:grid-cols-12 gap-3 items-end">
+            <div class="md:col-span-4">
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Proyecto inscrito</label>
+              <select id="evProjectSelect" onchange="syncEvProjectHours()" required class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm focus-visible:ring-2 focus-visible:ring-primary"></select>
+            </div>
+            <div class="md:col-span-2">
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Horas</label>
+              <input id="evHoursInput" type="number" min="1" value="4" required class="w-full rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md tabular-nums">
+            </div>
+            <div class="md:col-span-3">
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Descripción breve</label>
+              <input id="evDescInput" type="text" required placeholder="Ej. Jornada de limpieza comunitaria" class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm">
+            </div>
+            <div class="md:col-span-3">
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Archivo (PDF o imagen)</label>
+              <input id="evFileInput" type="file" accept=".pdf,image/*" required class="w-full rounded border border-outline bg-surface px-2.5 py-1.5 font-body text-label-sm file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-sm cursor-pointer">
+            </div>
+            <div class="md:col-span-12 flex items-center justify-between gap-3 pt-1">
+              <p id="evSentMsg" class="hidden font-label text-label-sm text-validated">Evidencia enviada al profesor para su validación.</p>
+              <button type="submit" class="ml-auto inline-flex items-center gap-2 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">send</span>
+                <span>Enviar evidencia al profesor</span>
+              </button>
+            </div>
+          </form>
+        </article>
+
+        <div class="bg-surface border border-outline rounded-md overflow-x-auto shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead>
+              <tr class="bg-surface-secondary border-b border-outline">
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Proyecto</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Profesor</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Evidencia</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Fecha</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Horas</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Estado</th>
+                <th class="px-4 py-3 font-label text-label-sm text-on-surface-secondary uppercase">Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="estHistoryBody" class="divide-y divide-outline"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- TAB 3: CERTIFICADO -->
+      <section id="tab-certificado" class="tab-panel hidden">
+        <article class="bg-surface border border-outline rounded-md p-6 shadow-sm max-w-3xl flex flex-col justify-between gap-4">
+          <div>
+            <h2 class="font-headline text-headline-md text-on-surface">Certificado de Labor Social</h2>
+            <div class="w-10 h-1 bg-primary rounded-full mt-1.5 mb-3"></div>
+            <p id="estCertStatusText" class="font-body text-body-md text-on-surface-secondary">Estado actual: <strong class="text-on-pending-container">En proceso</strong> (faltan 130 h validadas para completar las 130 h).</p>
+          </div>
+          <div id="estReportExampleBox" class="hidden flex flex-wrap items-center justify-between gap-3 p-4 rounded-md border border-outline bg-primary-container/25">
+            <div class="flex items-center gap-3 min-w-0">
+              <span class="material-symbols-outlined text-[24px] text-primary shrink-0">article</span>
+              <div class="min-w-0">
+                <p class="font-label text-label-lg text-on-surface">Ejemplo de Informe Final (Administración)</p>
+                <p id="estReportExampleMeta" class="font-body text-body-sm text-on-surface-secondary truncate">Guía oficial de formato y estructura.</p>
+              </div>
+            </div>
+            <button id="estReportExampleBtn" type="button" onclick="downloadFinalReportExampleStudent()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover cursor-pointer shrink-0">
+              <span class="material-symbols-outlined text-[16px]">download</span>
+              <span>Descargar ejemplo</span>
+            </button>
+          </div>
+          <div id="estFinalReportBox" class="hidden flex flex-col gap-3 p-4 rounded-md border border-outline bg-surface-secondary">
+            <div class="flex items-center justify-between gap-2">
+              <span class="font-label text-label-lg text-on-surface">Informe Final (PDF requerido)</span>
+            </div>
+            <p id="estFinalReportMeta" class="font-body text-body-sm text-on-surface-secondary">Sube tu Informe Final en PDF para que Administración lo revise y pueda emitir tu certificado.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <input id="estFinalReportInput" type="file" accept=".pdf,application/pdf" class="flex-1 min-w-0 rounded border border-outline bg-surface px-2.5 py-1.5 font-body text-label-sm file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-sm cursor-pointer">
+              <button type="button" onclick="submitFinalReport()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover cursor-pointer">
+                <span class="material-symbols-outlined text-[16px]">send</span>
+                <span id="estFinalReportBtnText">Enviar Informe Final</span>
+              </button>
+            </div>
+          </div>
+          <button id="estCertBtn" type="button" disabled class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-lg cursor-not-allowed">
+            <span class="material-symbols-outlined text-[18px]">lock</span>
+            <span>Certificado disponible al completar 130 h</span>
+          </button>
+        </article>
+      </section>
+
+      <!-- TAB 4: MI PERFIL ESTUDIANTE -->
+      <section id="tab-perfil" class="tab-panel hidden">
+        <article class="bg-surface border border-outline rounded-md p-6 shadow-sm max-w-3xl flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div id="estAvatarBig" class="w-16 h-16 rounded-full bg-primary text-on-primary font-headline text-headline-lg flex items-center justify-center shrink-0">VC</div>
+            <div>
+              <h2 id="estDisplayName" class="font-headline text-headline-md text-on-surface">Estudiante</h2>
+              <p id="estDisplayEmail" class="font-body text-body-sm text-on-surface-secondary">estudiante@up.ac.pa</p>
+              <p id="estDisplayFac" class="font-label text-label-sm text-primary">Sede Coclé</p>
+            </div>
+          </div>
+          <form id="estProfileForm" onsubmit="saveEstProfile(event)" class="border-t border-outline pt-4 grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Nombre completo</label>
+              <input id="estNameInput" type="text" required class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Cédula</label>
+              <input id="estCedulaInput" type="text" required class="w-full rounded border border-outline px-3 py-2 font-mono text-mono-md">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Correo institucional (@up.ac.pa)</label>
+              <input id="estEmailInput" type="email" required placeholder="estudiante@up.ac.pa" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm">
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Índice académico</label>
+              <input id="estIndiceInput" type="number" step="0.01" min="0" max="3" placeholder="Ej. 2.45" class="w-full rounded border border-outline px-3 py-2 font-mono text-mono-md">
+              <p id="estIndiceWarning" class="hidden font-label text-label-sm text-rejected mt-1">Tu índice académico es menor a 2.00. No podrás inscribirte ni realizar labor social hasta alcanzar 2.00 o más.</p>
+            </div>
+            <div>
+              <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Contraseña</label>
+              <div class="relative flex items-center">
+                <input id="estPasswordInput" type="password" minlength="6" placeholder="Mínimo 6 caracteres" class="w-full rounded border border-outline px-3 py-2 pr-10 font-mono text-mono-md">
+                <button type="button" onclick="toggleProfilePass(&#39;estPasswordInput&#39;, &#39;estPassEye&#39;)" aria-label="Mostrar u ocultar contraseña" class="absolute right-2.5 text-on-surface-secondary hover:text-primary cursor-pointer">
+                  <span id="estPassEye" class="material-symbols-outlined text-[18px]">visibility</span>
+                </button>
+              </div>
+            </div>
+            <div class="md:col-span-2 flex items-center justify-between gap-3">
+              <span id="estSavedMsg" class="hidden font-body text-body-sm text-on-validated-container bg-validated-container px-3 py-1.5 rounded">Perfil actualizado y sincronizado con Administración.</span>
+              <button type="submit" class="ml-auto inline-flex items-center gap-2 px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">
+                <span class="material-symbols-outlined text-[18px]">save</span>
+                <span>Guardar cambios</span>
+              </button>
+            </div>
+          </form>
+        </article>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- Modal Editar Evidencia -->
+  <div id="editEvidenceModal" class="hidden fixed inset-0 z-50 bg-surface-dark-menu/60 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline rounded-lg max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <h3 class="font-headline text-headline-md text-on-surface">Editar evidencia enviada</h3>
+        <button type="button" onclick="document.getElementById(&#39;editEvidenceModal&#39;).classList.add(&#39;hidden&#39;)" class="text-on-surface-secondary hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <form onsubmit="saveEditedEvidence(event)" class="flex flex-col gap-3">
+        <input id="editEvLogId" type="hidden">
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Horas</label>
+          <input id="editEvHours" type="number" min="1" required class="w-full rounded border border-outline bg-surface px-3 py-2 font-mono text-mono-md tabular-nums">
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Descripción breve</label>
+          <input id="editEvDesc" type="text" required class="w-full rounded border border-outline bg-surface px-3 py-2 font-body text-body-sm">
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Cambiar archivo (PDF o imagen, opcional)</label>
+          <p id="editEvCurrentFile" class="font-mono text-[11px] text-on-surface-secondary mb-1"></p>
+          <input id="editEvFile" type="file" accept=".pdf,image/*" class="w-full rounded border border-outline bg-surface px-2.5 py-1.5 font-body text-label-sm file:mr-2 file:py-1 file:px-2 file:rounded file:border-0 file:bg-primary-container file:text-on-primary-container file:font-label file:text-label-sm cursor-pointer">
+        </div>
+        <div class="flex justify-end gap-2 pt-2">
+          <button type="button" onclick="document.getElementById(&#39;editEvidenceModal&#39;).classList.add(&#39;hidden&#39;)" class="px-4 py-2 rounded border border-outline font-label text-label-lg text-on-surface cursor-pointer">Cancelar</button>
+          <button type="submit" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">Guardar cambios</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Preferencias del Portal -->
+  <div id="preferencesModal" class="hidden fixed inset-0 z-50 bg-surface-dark-menu/60 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline rounded-lg max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between border-b border-outline pb-3">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-outlined text-[22px] text-primary">tune</span>
+          <h3 class="font-headline text-headline-md text-on-surface">Preferencias del Portal</h3>
+        </div>
+        <button type="button" onclick="document.getElementById(&#39;preferencesModal&#39;).classList.add(&#39;hidden&#39;)" class="text-on-surface-secondary hover:text-on-surface cursor-pointer"><span class="material-symbols-outlined">close</span></button>
+      </div>
+      <div class="flex flex-col gap-4">
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Tema visual</label>
+          <select id="prefTheme" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="light">Claro institucional</option>
+            <option value="dark">Oscuro (descanso visual)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Densidad y espacio visual</label>
+          <select id="prefDensity" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="normal">Estándar institucional</option>
+            <option value="spacious">Amplia y relajada</option>
+            <option value="compact">Compacta (más datos en pantalla)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Tamaño de texto</label>
+          <select id="prefFontSize" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="normal">Normal (16 px)</option>
+            <option value="large">Grande · Lectura fácil (18 px)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block font-label text-label-sm text-on-surface-secondary mb-1">Barra lateral al iniciar</label>
+          <select id="prefSidebar" class="w-full rounded border border-outline px-3 py-2 font-body text-body-sm bg-surface">
+            <option value="expanded">Expandida con etiquetas</option>
+            <option value="collapsed">Contraída (solo íconos)</option>
+          </select>
+        </div>
+        <label class="inline-flex items-center gap-2.5 cursor-pointer">
+          <input type="checkbox" id="prefBorders" class="rounded border-outline text-primary focus:ring-primary">
+          <span class="font-body text-body-sm text-on-surface">Resaltar bordes de tarjetas y tablas</span>
+        </label>
+      </div>
+      <div class="flex justify-end gap-2 pt-2 border-t border-outline">
+        <button type="button" onclick="document.getElementById(&#39;preferencesModal&#39;).classList.add(&#39;hidden&#39;)" class="px-4 py-2 rounded border border-outline font-label text-label-lg cursor-pointer">Cancelar</button>
+        <button type="button" onclick="savePreferences()" class="px-5 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">Aplicar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = 'up_labor_social_db_v1';
+    const SESSION_KEY = 'up_labor_social_session';
+    const PREFS_KEY = 'up_labor_social_prefs_est';
+
+    function getPreferences() {
+      try {
+        const raw = localStorage.getItem(PREFS_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { theme: 'light', density: 'normal', fontSize: 'normal', sidebar: 'expanded', highBorders: false };
+    }
+
+    function applyPreferences() {
+      const p = getPreferences();
+      document.documentElement.setAttribute('data-theme', p.theme === 'dark' ? 'dark' : 'light');
+      document.documentElement.style.fontSize = p.fontSize === 'large' ? '18px' : '16px';
+      const mainEl = document.querySelector('main');
+      if (mainEl) {
+        mainEl.classList.remove('p-4', 'p-6', 'p-8', 'gap-4', 'gap-6', 'gap-8');
+        if (p.density === 'compact') mainEl.classList.add('p-4', 'gap-4');
+        else if (p.density === 'spacious') mainEl.classList.add('p-8', 'gap-8');
+        else mainEl.classList.add('p-6', 'gap-6');
+      }
+      const sb = document.getElementById('sidebar');
+      const icon = document.getElementById('collapseIcon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (sb && icon) {
+        if (p.sidebar === 'collapsed') {
+          sb.classList.remove('w-64'); sb.classList.add('w-20');
+          labels.forEach(l => l.classList.add('hidden')); icon.textContent = 'chevron_right';
+        } else {
+          sb.classList.remove('w-20'); sb.classList.add('w-64');
+          labels.forEach(l => l.classList.remove('hidden')); icon.textContent = 'chevron_left';
+        }
+      }
+      document.querySelectorAll('article, table').forEach(el => {
+        el.classList.toggle('border-2', !!p.highBorders);
+      });
+    }
+
+    function openPrefsModal() {
+      const p = getPreferences();
+      document.getElementById('prefTheme').value = p.theme || 'light';
+      document.getElementById('prefDensity').value = p.density || 'normal';
+      document.getElementById('prefFontSize').value = p.fontSize || 'normal';
+      document.getElementById('prefSidebar').value = p.sidebar || 'expanded';
+      document.getElementById('prefBorders').checked = !!p.highBorders;
+      document.getElementById('preferencesModal').classList.remove('hidden');
+    }
+
+    function savePreferences() {
+      const p = {
+        theme: document.getElementById('prefTheme').value,
+        density: document.getElementById('prefDensity').value,
+        fontSize: document.getElementById('prefFontSize').value,
+        sidebar: document.getElementById('prefSidebar').value,
+        highBorders: document.getElementById('prefBorders').checked
+      };
+      try { localStorage.setItem(PREFS_KEY, JSON.stringify(p)); } catch (e) {}
+      applyPreferences();
+      document.getElementById('preferencesModal').classList.add('hidden');
+    }
+
+    applyPreferences();
+
+    function getDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { users: [], faculties: [], projects: [], enrollments: [], hourLogs: [], certificates: [] };
+    }
+
+    function saveDB(db) {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    function getCurrentUser() {
+      try {
+        const raw = localStorage.getItem(SESSION_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {}
+      return { id: 0, name: 'Estudiante', email: 'estudiante@up.ac.pa', cedula: 'Pendiente', faculty: 'Sede Coclé' };
+    }
+
+    const currentUser = getCurrentUser();
+
+    function switchTab(tabId) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.remove('bg-primary-hover');
+        if (b.dataset.tab === tabId) b.classList.add('bg-primary-hover');
+      });
+      const titles = { dashboard: 'Panel de Estudiante', catalogo: 'Catálogo de Proyectos', historial: 'Inscripciones y Horas', certificado: 'Certificado y Archivos', perfil: 'Mi Perfil' };
+      document.getElementById('pageTitle').textContent = titles[tabId];
+      const isDash = tabId === 'dashboard';
+      const progBox = document.getElementById('estProgressBox');
+      const metaEl = document.getElementById('estBannerMeta');
+      if (progBox) progBox.classList.toggle('hidden', !isDash);
+      if (metaEl) metaEl.classList.toggle('hidden', !isDash);
+    }
+
+    function toggleSidebar() {
+      const sb = document.getElementById('sidebar');
+      const icon = document.getElementById('collapseIcon');
+      const labels = document.querySelectorAll('.sidebar-label');
+      if (sb.classList.contains('w-64')) {
+        sb.classList.remove('w-64'); sb.classList.add('w-20');
+        labels.forEach(l => l.classList.add('hidden')); icon.textContent = 'chevron_right';
+      } else {
+        sb.classList.remove('w-20'); sb.classList.add('w-64');
+        labels.forEach(l => l.classList.remove('hidden')); icon.textContent = 'chevron_left';
+      }
+    }
+
+    function toggleProfileMenu() { document.getElementById('profileMenu').classList.toggle('hidden'); }
+
+    function hasLowAcademicIndex() {
+      const idxStr = currentUser.indice;
+      if (idxStr === undefined || idxStr === null || String(idxStr).trim() === '') return false;
+      const val = Number(idxStr);
+      return !isNaN(val) && val < 2.0;
+    }
+
+    function toggleEnroll(projectId) {
+      const db = getDB();
+      const project = db.projects.find(p => p.id === projectId);
+      if (!project) return;
+      const existingIdx = db.enrollments.findIndex(e => e.projectId === projectId && e.studentId === currentUser.id);
+      if (existingIdx >= 0) {
+        db.enrollments.splice(existingIdx, 1);
+        project.available += 1;
+        if (project.status === 'Lleno' && project.available > 0) project.status = 'Activo';
+      } else {
+        if (hasLowAcademicIndex()) {
+          alert('Tu índice académico es menor a 2.00. No puedes inscribirte en proyectos de labor social hasta alcanzar 2.00 o más.');
+          return;
+        }
+        if (project.available > 0) {
+          db.enrollments.push({
+            id: Date.now(),
+            projectId: project.id,
+            projectTitle: project.title,
+            studentId: currentUser.id,
+            studentName: currentUser.name,
+            cedula: currentUser.cedula || 'Sin cédula',
+            faculty: currentUser.faculty,
+            status: 'Por aprobar'
+          });
+          project.available -= 1;
+          if (project.available === 0) project.status = 'Lleno';
+
+          db.adminNotifications = db.adminNotifications || [];
+          const studentKey = String(currentUser.id || currentUser.cedula || currentUser.name);
+          if (!db.adminNotifications.some(n => n.studentKey === studentKey)) {
+            db.adminNotifications.unshift({
+              id: Date.now(),
+              studentKey,
+              studentName: currentUser.name,
+              cedula: currentUser.cedula || 'Sin cédula',
+              projectTitle: project.title,
+              date: new Date().toLocaleDateString('es-PA'),
+              read: false
+            });
+          }
+        }
+      }
+      saveDB(db);
+      renderCatalog();
+      renderStudentAll();
+    }
+
+    function renderCatalog() {
+      const db = getDB();
+      const onlyAvail = document.getElementById('onlyAvailable').checked;
+      const myFac = (currentUser.faculty || '').trim().toLowerCase();
+      const myCareer = (currentUser.career || '').trim().toLowerCase();
+      const lowIndice = hasLowAcademicIndex();
+      const list = (db.projects || []).filter(c => {
+        if (onlyAvail && c.available <= 0) return false;
+        const projFac = (c.faculty || '').trim().toLowerCase();
+        if (myFac && myFac !== 'sede coclé' && projFac && projFac !== myFac) return false;
+        const projCareer = (c.targetCareer || '').trim().toLowerCase();
+        if (projCareer && myCareer && projCareer !== myCareer) return false;
+        return true;
+      });
+      const grid = document.getElementById('catalogGrid');
+      const warnHtml = lowIndice
+        ? `<article class="col-span-full bg-rejected-container border border-rejected rounded-md p-4 flex items-center gap-3"><span class="material-symbols-outlined text-[22px] text-rejected shrink-0">warning</span><p class="font-body text-body-sm text-on-rejected-container"><strong>Inscripción bloqueada:</strong> Tu índice académico (${currentUser.indice}) es menor a 2.00. No podrás inscribirte ni realizar labor social hasta alcanzar 2.00 o más.</p></article>`
+        : '';
+      if (list.length === 0) {
+        const facMsg = currentUser.faculty && currentUser.faculty !== 'Sede Coclé'
+          ? ` para <strong>${currentUser.faculty}</strong>`
+          : '';
+        grid.innerHTML = warnHtml + `<article class="col-span-full bg-surface border border-outline rounded-md p-8 text-center"><p class="font-body text-body-md text-on-surface-secondary">No hay proyectos disponibles${facMsg} aún. Cuando los profesores de tu facultad publiquen proyectos aparecerán aquí.</p></article>`;
+        return;
+      }
+      grid.innerHTML = warnHtml + list.map(c => {
+        const isEnrolled = db.enrollments.some(e => e.projectId === c.id && e.studentId === currentUser.id);
+        let btn = '';
+        if (isEnrolled) {
+          btn = `<button type="button" onclick="toggleEnroll(${c.id})" class="px-4 py-2 rounded border border-rejected text-on-rejected-container bg-rejected-container font-label text-label-sm hover:opacity-90 cursor-pointer">Cancelar inscripción</button>`;
+        } else if (lowIndice) {
+          btn = `<button type="button" disabled class="px-4 py-2 rounded bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm cursor-not-allowed">Índice &lt; 2.00</button>`;
+        } else if (c.available === 0) {
+          btn = `<button type="button" disabled class="px-4 py-2 rounded bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-sm cursor-not-allowed">Sin cupos</button>`;
+        } else {
+          btn = `<button type="button" onclick="toggleEnroll(${c.id})" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover cursor-pointer">Inscribirme</button>`;
+        }
+        return `
+          <article class="bg-surface border border-outline rounded-md p-6 shadow-sm flex flex-col justify-between gap-4">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex justify-between items-center">
+                <span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Presencial</span>
+                <span class="font-label text-label-sm text-primary tabular-nums">${c.hours} h</span>
+              </div>
+              <h3 class="font-title text-title-md text-on-surface mt-1">${c.title}</h3>
+              <p class="font-body text-body-sm text-on-surface-secondary">${c.faculty}${c.targetCareer ? ' · ' + c.targetCareer : ''} · ${c.place}</p>
+            </div>
+            <footer class="pt-3 border-t border-outline flex items-center justify-between gap-2">
+              <span class="font-label text-label-sm ${c.available > 0 ? 'text-on-validated-container' : 'text-on-rejected-container'} tabular-nums">${c.available} cupos disponibles</span>
+              ${btn}
+            </footer>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function getInitials(name) {
+      return (name || 'ES').split(' ').filter(Boolean).slice(0, 2).map(w => w[0].toUpperCase()).join('') || 'ES';
+    }
+
+    function syncEstProfileUI() {
+      const db = getDB();
+      const fresh = db.users.find(u => (currentUser.id && u.id === currentUser.id) || (currentUser.email && u.email === currentUser.email));
+      if (fresh) Object.assign(currentUser, fresh);
+
+      const initials = getInitials(currentUser.name);
+      document.getElementById('estAvatarInit').textContent = initials;
+      document.getElementById('estMenuName').textContent = currentUser.name || 'Estudiante';
+      document.getElementById('estMenuEmail').textContent = currentUser.email || '';
+      document.getElementById('estHeaderSub').textContent = 'Portal Estudiante · ' + (currentUser.career || currentUser.faculty || 'Sede Coclé');
+      const period = db.academicPeriod || { year: '2026', term: 'II Semestre' };
+      document.getElementById('estBannerMeta').textContent = 'Cédula ' + (currentUser.cedula || 'Pendiente') + (currentUser.faculty ? ' · ' + currentUser.faculty : '') + (currentUser.indice ? ' · Índice ' + currentUser.indice : '') + ' · CRU Coclé · ' + period.year + ' · ' + period.term;
+
+      document.getElementById('estAvatarBig').textContent = initials;
+      document.getElementById('estDisplayName').textContent = currentUser.name || 'Estudiante';
+      document.getElementById('estDisplayEmail').textContent = currentUser.email || '';
+      document.getElementById('estDisplayFac').textContent = (currentUser.faculty || 'Sede Coclé') + (currentUser.indice ? ' · Índice: ' + currentUser.indice : '');
+
+      const facSelect = document.getElementById('estFacultyInput');
+      if (facSelect) {
+        const facs = db.faculties && db.faculties.length ? db.faculties.filter(f => f.active !== false).map(f => f.name) : [];
+        if (currentUser.faculty && !facs.includes(currentUser.faculty)) facs.unshift(currentUser.faculty);
+        facSelect.innerHTML = facs.map(f => `<option value="${f}">${f}</option>`).join('');
+        if (currentUser.faculty) facSelect.value = currentUser.faculty;
+      }
+      document.getElementById('estNameInput').value = currentUser.name || '';
+      document.getElementById('estEmailInput').value = currentUser.email || '';
+      document.getElementById('estCedulaInput').value = currentUser.cedula || '';
+      const indiceInp = document.getElementById('estIndiceInput');
+      indiceInp.value = currentUser.indice || '';
+      const lowIdx = hasLowAcademicIndex();
+      const warnEl = document.getElementById('estIndiceWarning');
+      if (warnEl) warnEl.classList.toggle('hidden', !lowIdx);
+      indiceInp.classList.toggle('border-rejected', lowIdx);
+      indiceInp.classList.toggle('border-outline', !lowIdx);
+      document.getElementById('estPasswordInput').value = currentUser.password || '';
+    }
+
+    function toggleProfilePass(inputId, iconId) {
+      const inp = document.getElementById(inputId);
+      const ico = document.getElementById(iconId);
+      if (!inp || !ico) return;
+      if (inp.type === 'password') { inp.type = 'text'; ico.textContent = 'visibility_off'; }
+      else { inp.type = 'password'; ico.textContent = 'visibility'; }
+    }
+
+    function saveEstProfile(e) {
+      e.preventDefault();
+      const db = getDB();
+      const name = document.getElementById('estNameInput').value.trim();
+      const email = document.getElementById('estEmailInput').value.trim().toLowerCase();
+      if (!email.endsWith('@up.ac.pa')) {
+        alert('El correo institucional debe terminar en @up.ac.pa');
+        return;
+      }
+      const cedula = document.getElementById('estCedulaInput').value.trim();
+      const facEl = document.getElementById('estFacultyInput');
+      const faculty = facEl ? facEl.value : (currentUser.faculty || '');
+      const indice = document.getElementById('estIndiceInput').value.trim();
+      const password = document.getElementById('estPasswordInput').value;
+
+      let idx = db.users.findIndex(u => (currentUser.id && u.id === currentUser.id) || (currentUser.email && u.email === currentUser.email));
+      if (idx >= 0) {
+        db.users[idx] = { ...db.users[idx], name, email, cedula, faculty, indice, ...(password ? { password } : {}) };
+        Object.assign(currentUser, db.users[idx]);
+      } else {
+        const newUser = { id: currentUser.id || Date.now(), name, cedula, email, role: 'estudiante', faculty, indice, active: true };
+        db.users.push(newUser);
+        Object.assign(currentUser, newUser);
+      }
+      saveDB(db);
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(currentUser)); } catch (err) {}
+      syncEstProfileUI();
+      document.getElementById('estSavedMsg').classList.remove('hidden');
+    }
+
+    function normalizeTextEst(str) {
+      return (str || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').trim();
+    }
+
+    function getRequiredHoursForStudent(db, st) {
+      if (st && Number(st.requiredHours)) return Number(st.requiredHours);
+      const career = (st && st.career ? st.career : '').trim();
+      if (career) {
+        if (db.careerHours && Number(db.careerHours[career])) return Number(db.careerHours[career]);
+        const levels = Array.isArray(db.degreeLevels)
+          ? db.degreeLevels
+          : [
+              { name: 'Técnico', hours: (db.hourRules && Number(db.hourRules.tecnico)) || 65 },
+              { name: 'Licenciatura', hours: (db.hourRules && Number(db.hourRules.licenciatura)) || 130 },
+              { name: 'Ingeniería', hours: (db.hourRules && Number(db.hourRules.licenciatura)) || 130 },
+              { name: 'Profesorado', hours: (db.hourRules && Number(db.hourRules.licenciatura)) || 130 }
+            ];
+        const norm = normalizeTextEst(career);
+        for (const lvl of levels) {
+          const lvlNorm = normalizeTextEst(lvl.name);
+          if (lvlNorm && (norm.includes(lvlNorm) || (lvlNorm.startsWith('lic') && norm.includes('lic.')))) {
+            return Number(lvl.hours) || 130;
+          }
+        }
+      }
+      const facName = st ? st.faculty : '';
+      const fac = (db.faculties || []).find(f => f.name === facName);
+      if (fac && Number(fac.requiredHours)) return Number(fac.requiredHours);
+      const rules = db.hourRules || { tecnico: 65, licenciatura: 130 };
+      if (facName === 'Odontología') return Number(rules.tecnico) || 65;
+      return Number(rules.licenciatura) || 130;
+    }
+
+    function triggerDirectDownload(dataUrl, fileName) {
+      if (!dataUrl) return;
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = fileName || 'archivo.pdf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    function syncEvProjectHours() {
+      const sel = document.getElementById('evProjectSelect');
+      const hrsInp = document.getElementById('evHoursInput');
+      if (!sel || !hrsInp || !sel.value) return;
+      const db = getDB();
+      const proj = (db.projects || []).find(p => p.title === sel.value);
+      if (proj && Number(proj.hours)) {
+        hrsInp.value = Number(proj.hours);
+      }
+    }
+
+    function downloadFinalReportExampleStudent() {
+      const db = getDB();
+      const ex = db.finalReportExample;
+      if (!ex || !ex.dataUrl) return;
+      triggerDirectDownload(ex.dataUrl, ex.fileName || 'ejemplo_informe_final.pdf');
+    }
+
+    function renderStudentAll() {
+      const db = getDB();
+      const reqHours = getRequiredHoursForStudent(db, currentUser);
+      const myLogs = db.hourLogs.filter(h => (currentUser.id && h.studentId === currentUser.id) || (currentUser.name && h.studentName === currentUser.name));
+      const validated = myLogs.filter(h => h.status === 'Validado').reduce((s, h) => s + (Number(h.hours) || 0), 0);
+      const pending = myLogs.filter(h => h.status === 'Pendiente').reduce((s, h) => s + (Number(h.hours) || 0), 0);
+      const remaining = Math.max(0, reqHours - validated);
+      const pct = Math.min(100, Math.round((validated / reqHours) * 100));
+
+      document.getElementById('estKpiValidated').textContent = validated + ' h';
+      document.getElementById('estKpiPending').textContent = pending + ' h';
+      document.getElementById('estKpiRemaining').textContent = remaining + ' h';
+      document.getElementById('estReqTotalLabel').textContent = `Requisito total: ${reqHours} h`;
+      document.getElementById('estCertReqLabel').textContent = `Certificado habilitado al llegar a ${reqHours} h`;
+      document.getElementById('estKpiPct').textContent = pct + '%';
+      document.getElementById('estKpiBar').style.width = pct + '%';
+      document.getElementById('estBannerProgress').textContent = `${pct}% (${validated} h / ${reqHours} h)`;
+
+      const barsEl = document.getElementById('estProjectBars');
+      const byProj = {};
+      myLogs.forEach(l => {
+        byProj[l.projectTitle] = (byProj[l.projectTitle] || 0) + (Number(l.hours) || 0);
+      });
+      const projEntries = Object.entries(byProj);
+      if (projEntries.length === 0) {
+        barsEl.innerHTML = '<p class="font-body text-body-sm text-on-surface-secondary">Inscríbete en un proyecto para ver aquí tus horas acumuladas.</p>';
+      } else {
+        const maxH = Math.max(...projEntries.map(e => e[1]), reqHours);
+        barsEl.innerHTML = projEntries.map(([title, hrs]) => {
+          const p = Math.min(100, Math.round((hrs / maxH) * 100));
+          return `
+            <div>
+              <div class="flex justify-between text-body-sm mb-1"><span>${title}</span><span class="font-label tabular-nums">${hrs} h</span></div>
+              <div class="w-full h-2.5 bg-surface-secondary rounded-full overflow-hidden"><div class="h-full bg-primary rounded-full" style="width: ${p}%"></div></div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      const evSelect = document.getElementById('evProjectSelect');
+      if (evSelect) {
+        const myEnrolls = (db.enrollments || []).filter(e => !currentUser.id || e.studentId === currentUser.id || e.cedula === currentUser.cedula);
+        if (myEnrolls.length === 0) {
+          evSelect.innerHTML = '<option value="">Inscríbete en un proyecto primero</option>';
+        } else {
+          const prevVal = evSelect.value;
+          evSelect.innerHTML = myEnrolls.map(e => `<option value="${e.projectTitle}">${e.projectTitle}</option>`).join('');
+          if (prevVal && myEnrolls.some(e => e.projectTitle === prevVal)) evSelect.value = prevVal;
+          syncEvProjectHours();
+        }
+      }
+
+      const histBody = document.getElementById('estHistoryBody');
+      if (myLogs.length === 0) {
+        histBody.innerHTML = '<tr><td colspan="7" class="px-4 py-6 text-center font-body text-body-sm text-on-surface-secondary">Aún no tienes horas registradas en el sistema.</td></tr>';
+      } else {
+        histBody.innerHTML = myLogs.map(l => {
+          const badge = l.status === 'Validado'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-validated-container text-on-validated-container font-label text-label-sm">Validado</span>'
+            : l.status === 'Rechazado'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-rejected-container text-on-rejected-container font-label text-label-sm">Rechazado</span>'
+            : l.status === 'Enviado a Profesor'
+            ? '<span class="px-2.5 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-label-sm">Enviado a Profesor</span>'
+            : '<span class="px-2.5 py-0.5 rounded-full bg-pending-container text-on-pending-container font-label text-label-sm">En revisión Admin</span>';
+          const evCell = l.evidenceDataUrl
+            ? `<button type="button" onclick="viewStudentEvidence(${l.id})" class="inline-flex items-center gap-1 font-mono text-label-sm text-primary underline cursor-pointer">${l.evidence || 'evidencia.pdf'}</button>`
+            : `<span class="font-mono text-label-sm text-on-surface-secondary">${l.evidence || '—'}</span>`;
+          const editBtn = l.status !== 'Validado'
+            ? `<button type="button" onclick="openEditEvidenceModal(${l.id})" class="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline text-primary font-label text-label-sm hover:bg-surface-secondary cursor-pointer"><span class="material-symbols-outlined text-[15px]">edit</span><span>Editar</span></button>`
+            : '<span class="font-body text-label-sm text-on-surface-secondary">—</span>';
+          return `
+            <tr>
+              <td class="px-4 py-3.5 font-body text-body-md text-on-surface">${l.projectTitle}${l.description ? `<p class="font-body text-label-sm text-on-surface-secondary">${l.description}</p>` : ''}</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-secondary">${l.professorName}</td>
+              <td class="px-4 py-3.5">${evCell}</td>
+              <td class="px-4 py-3.5 font-body text-body-sm text-on-surface-secondary tabular-nums">${l.date || '—'}</td>
+              <td class="px-4 py-3.5 font-label text-label-lg text-on-surface tabular-nums">${l.hours} h</td>
+              <td class="px-4 py-3.5">${badge}</td>
+              <td class="px-4 py-3.5">${editBtn}</td>
+            </tr>
+          `;
+        }).join('');
+      }
+
+      const exampleBox = document.getElementById('estReportExampleBox');
+      const exampleMeta = document.getElementById('estReportExampleMeta');
+      if (exampleBox) {
+        if (db.finalReportExample && db.finalReportExample.dataUrl) {
+          exampleBox.classList.remove('hidden');
+          if (exampleMeta) exampleMeta.textContent = `${db.finalReportExample.fileName || 'ejemplo_informe.pdf'} · Publicado ${db.finalReportExample.date || ''}`;
+        } else {
+          exampleBox.classList.add('hidden');
+        }
+      }
+
+      const certStatus = document.getElementById('estCertStatusText');
+      const certBtn = document.getElementById('estCertBtn');
+      const reportBox = document.getElementById('estFinalReportBox');
+      const reportMeta = document.getElementById('estFinalReportMeta');
+      const reportBtnText = document.getElementById('estFinalReportBtnText');
+      const myReport = (db.finalReports || []).find(r => (currentUser.id && r.studentId === currentUser.id) || (currentUser.cedula && r.cedula === currentUser.cedula) || (currentUser.name && r.studentName === currentUser.name));
+      const myCert = (db.certificates || []).find(c => ((currentUser.id && c.studentId === currentUser.id) || (currentUser.cedula && c.cedula === currentUser.cedula) || (currentUser.name && c.studentName === currentUser.name)) && c.sent !== false);
+
+      if (myCert && myCert.pdfDataUrl) {
+        if (reportBox) reportBox.classList.add('hidden');
+        certStatus.innerHTML = `Estado actual: <strong class="text-validated">Certificado PDF recibido</strong> (${myCert.fileName || 'certificado.pdf'} · Folio <span class="font-mono">${myCert.folio}</span>).`;
+        certBtn.disabled = false;
+        certBtn.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-validated text-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer';
+        certBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">download</span><span>Descargar PDF</span>';
+        certBtn.onclick = function() {
+          triggerDirectDownload(myCert.pdfDataUrl, myCert.fileName || 'certificado_labor_social.pdf');
+        };
+      } else if (validated >= reqHours) {
+        if (reportBox) reportBox.classList.remove('hidden');
+        if (myReport) {
+          if (reportMeta) reportMeta.textContent = `Informe enviado: ${myReport.fileName} (${myReport.date}). Puedes seleccionar otro PDF para actualizarlo.`;
+          if (reportBtnText) reportBtnText.textContent = 'Actualizar PDF';
+          certStatus.innerHTML = `Estado actual: <strong class="text-primary">${reqHours} h completadas e Informe Final enviado</strong>. En espera de que Administración revise tu informe y envíe tu certificado PDF.`;
+          certBtn.disabled = true;
+          certBtn.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-primary-container text-on-primary-container font-label text-label-lg cursor-not-allowed';
+          certBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">hourglass_top</span><span>Pendiente de envío por Admin</span>';
+        } else {
+          if (reportMeta) reportMeta.textContent = 'Sube tu Informe Final en PDF para que Administración lo revise y pueda emitir tu certificado.';
+          if (reportBtnText) reportBtnText.textContent = 'Enviar Informe Final';
+          certStatus.innerHTML = `Estado actual: <strong class="text-primary">${reqHours} h completadas</strong>. Envía tu Informe Final en PDF para solicitar tu certificado.`;
+          certBtn.disabled = true;
+          certBtn.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-lg cursor-not-allowed';
+          certBtn.innerHTML = '<span class="material-symbols-outlined text-[18px]">upload_file</span><span>Envía tu Informe Final primero</span>';
+        }
+      } else {
+        if (reportBox) reportBox.classList.add('hidden');
+        certStatus.innerHTML = `Estado actual: <strong class="text-on-pending-container">En proceso</strong> (faltan ${remaining} h validadas para completar las ${reqHours} h).`;
+        certBtn.disabled = true;
+        certBtn.className = 'inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-surface-secondary border border-outline text-on-surface-secondary font-label text-label-lg cursor-not-allowed';
+        certBtn.innerHTML = `<span class="material-symbols-outlined text-[18px]">lock</span><span>Certificado disponible al completar ${reqHours} h</span>`;
+      }
+    }
+
+    function openEditEvidenceModal(logId) {
+      const db = getDB();
+      const log = (db.hourLogs || []).find(l => l.id === logId);
+      if (!log) return;
+      document.getElementById('editEvLogId').value = log.id;
+      document.getElementById('editEvHours').value = log.hours || 4;
+      document.getElementById('editEvDesc').value = log.description || '';
+      document.getElementById('editEvCurrentFile').textContent = log.evidence ? `Archivo actual: ${log.evidence}` : 'Sin archivo adjunto';
+      document.getElementById('editEvFile').value = '';
+      document.getElementById('editEvidenceModal').classList.remove('hidden');
+    }
+
+    function saveEditedEvidence(e) {
+      e.preventDefault();
+      const logId = Number(document.getElementById('editEvLogId').value);
+      const hours = Math.max(1, Number(document.getElementById('editEvHours').value) || 4);
+      const desc = document.getElementById('editEvDesc').value.trim();
+      const fileInput = document.getElementById('editEvFile');
+      const file = fileInput.files && fileInput.files[0];
+
+      const applyUpdate = function(fileName, dataUrl) {
+        const db = getDB();
+        const log = (db.hourLogs || []).find(l => l.id === logId);
+        if (log) {
+          log.hours = hours;
+          log.description = desc;
+          if (fileName && dataUrl) {
+            log.evidence = fileName;
+            log.evidenceDataUrl = dataUrl;
+          }
+          if (log.status === 'Rechazado') log.status = 'Enviado a Profesor';
+          saveDB(db);
+        }
+        document.getElementById('editEvidenceModal').classList.add('hidden');
+        renderStudentAll();
+      };
+
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(ev) { applyUpdate(file.name, ev.target.result); };
+        reader.readAsDataURL(file);
+      } else {
+        applyUpdate(null, null);
+      }
+    }
+
+    function submitFinalReport() {
+      const input = document.getElementById('estFinalReportInput');
+      const file = input && input.files && input.files[0];
+      if (!file) { alert('Selecciona el archivo PDF de tu Informe Final.'); return; }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const db = getDB();
+        db.finalReports = db.finalReports || [];
+        const idx = db.finalReports.findIndex(r => (currentUser.id && r.studentId === currentUser.id) || (currentUser.cedula && r.cedula === currentUser.cedula));
+        const obj = {
+          id: Date.now(),
+          studentId: currentUser.id || Date.now(),
+          studentName: currentUser.name,
+          cedula: currentUser.cedula || '—',
+          faculty: currentUser.faculty || 'Sede Coclé',
+          fileName: file.name,
+          dataUrl: ev.target.result,
+          date: new Date().toLocaleDateString('es-PA')
+        };
+        if (idx >= 0) db.finalReports[idx] = obj;
+        else db.finalReports.push(obj);
+        saveDB(db);
+        input.value = '';
+        renderStudentAll();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function sendStudentEvidence(e) {
+      e.preventDefault();
+      const projectTitle = document.getElementById('evProjectSelect').value;
+      if (!projectTitle) { alert('Primero debes inscribirte en un proyecto.'); return; }
+      const hours = Math.max(1, Number(document.getElementById('evHoursInput').value) || 4);
+      const description = document.getElementById('evDescInput').value.trim();
+      const fileInput = document.getElementById('evFileInput');
+      const file = fileInput.files && fileInput.files[0];
+      if (!file) { alert('Selecciona un archivo PDF o imagen de evidencia.'); return; }
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        const db = getDB();
+        const enroll = (db.enrollments || []).find(en => en.projectTitle === projectTitle && (!currentUser.id || en.studentId === currentUser.id || en.cedula === currentUser.cedula));
+        const proj = (db.projects || []).find(p => p.title === projectTitle);
+        db.hourLogs = db.hourLogs || [];
+        db.hourLogs.push({
+          id: Date.now(),
+          studentId: currentUser.id || (enroll && enroll.studentId) || Date.now(),
+          studentName: currentUser.name,
+          cedula: currentUser.cedula || '8-000-000',
+          professorName: (proj && proj.professor) || (enroll && enroll.professorName) || 'Docente asignado',
+          faculty: currentUser.faculty || (proj && proj.faculty) || 'Facultad de Ciencias Naturales',
+          projectTitle,
+          description,
+          evidence: file.name,
+          evidenceDataUrl: ev.target.result,
+          date: new Date().toLocaleDateString('es-PA'),
+          hours,
+          status: 'Enviado a Profesor'
+        });
+        saveDB(db);
+        document.getElementById('studentEvidenceForm').reset();
+        document.getElementById('evHoursInput').value = 4;
+        const msg = document.getElementById('evSentMsg');
+        if (msg) { msg.classList.remove('hidden'); setTimeout(() => msg.classList.add('hidden'), 3500); }
+        renderStudentAll();
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function viewStudentEvidence(logId) {
+      const db = getDB();
+      const log = (db.hourLogs || []).find(l => l.id === logId);
+      if (!log || !log.evidenceDataUrl) return;
+      triggerDirectDownload(log.evidenceDataUrl, log.evidence || 'evidencia.pdf');
+    }
+
+    function toggleEstMsgMenu() {
+      document.getElementById('estMsgMenu').classList.toggle('hidden');
+      renderEstMessages();
+    }
+
+    function markEstMsgsRead() {
+      const db = getDB();
+      (db.announcements || []).forEach(a => {
+        if (a.audience === 'estudiantes' || a.audience === 'ambos') {
+          a.readByEst = true;
+        }
+      });
+      saveDB(db);
+      renderEstMessages();
+    }
+
+    function renderEstMessages() {
+      const db = getDB();
+      const msgs = (db.announcements || []).filter(a => a.audience === 'estudiantes' || a.audience === 'ambos');
+      const unread = msgs.filter(a => !a.readByEst).length;
+      const badge = document.getElementById('estMsgBadge');
+      if (unread > 0) {
+        badge.textContent = unread;
+        badge.classList.remove('hidden');
+      } else {
+        badge.classList.add('hidden');
+      }
+      const listEl = document.getElementById('estMsgList');
+      if (msgs.length === 0) {
+        listEl.innerHTML = '<p class="px-4 py-4 font-body text-body-sm text-on-surface-secondary text-center">No hay avisos nuevos de Administración.</p>';
+        return;
+      }
+      listEl.innerHTML = msgs.slice(0, 15).map(m => `
+        <div class="px-4 py-3 ${m.readByEst ? 'bg-surface' : 'bg-primary-container/25'}">
+          <div class="flex items-center justify-between gap-2 mb-1">
+            <span class="px-2 py-0.5 rounded-full bg-primary-container text-on-primary-container font-label text-[10px]">${m.sender ? m.sender : (m.audience === 'ambos' ? 'General' : 'Solo Estudiantes')}</span>
+            <span class="font-mono text-[11px] text-on-surface-secondary">${m.date || ''}</span>
+          </div>
+          <p class="font-label text-label-sm text-on-surface">${m.title}</p>
+          <p class="font-body text-body-sm text-on-surface-secondary mt-0.5">${m.body}</p>
+        </div>
+      `).join('');
+    }
+
+    window.addEventListener('storage', function(ev) {
+      if (ev.key === DB_KEY) {
+        syncEstProfileUI();
+        renderCatalog();
+        renderStudentAll();
+        renderEstMessages();
+      }
+    });
+
+    syncEstProfileUI();
+    renderCatalog();
+    renderStudentAll();
+    renderEstMessages();
+  </script>
+
+
+</body></html>

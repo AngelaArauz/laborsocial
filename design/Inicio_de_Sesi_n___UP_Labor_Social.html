@@ -1,0 +1,640 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Iniciar Sesión — UP Labor Social – Sede Coclé</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="ce90c385038ca6b5===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#0F3D6B',
+        'on-primary': '#FFFFFF',
+        'primary-hover': '#0B2E52',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#001C39',
+        'surface': '#FFFFFF',
+        'on-surface': '#111111',
+        'surface-secondary': '#F4F6F8',
+        'on-surface-secondary': '#555555',
+        'outline': '#E2E6EA',
+        'surface-dark-menu': '#222222',
+        'on-surface-dark-menu': '#FFFFFF',
+        'validated': '#2E9E5B',
+        'validated-container': '#C3FFCE',
+        'on-validated-container': '#00210D',
+        'pending': '#F2A33A',
+        'pending-container': '#FFEEDF',
+        'on-pending-container': '#472A00',
+        'rejected': '#D64545',
+        'rejected-container': '#FFEDEB',
+        'on-rejected-container': '#68000C',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '32px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '200ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface-secondary text-on-surface font-body min-h-screen flex flex-col">
+
+  <!-- Banner superior institucional con borde inferior curvo -->
+  <header class="bg-primary text-on-primary rounded-b-xl shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-full bg-surface text-primary flex items-center justify-center font-headline text-title-md">
+          <span data-design-text-token="title-md">UP</span>
+        </div>
+        <div>
+          <p class="font-headline text-title-md text-on-primary" data-design-text-token="title-md">Universidad de Panamá</p>
+          <p class="font-body text-body-sm text-primary-container" data-design-text-token="body-sm">Centro Regional Universitario de Coclé · Labor Social</p>
+        </div>
+      </div>
+      <div class="hidden sm:flex items-center gap-2 bg-primary-hover px-3.5 py-1.5 rounded-full">
+        <span class="material-symbols-outlined text-[18px]" aria-hidden="true">verified_user</span>
+        <span class="font-label text-label-sm text-on-primary" data-design-text-token="label-sm">Plataforma Oficial CRU Coclé</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal centrado -->
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-4xl grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+
+      <!-- Columna izquierda: Contexto institucional y accesos de prueba -->
+      <section class="lg:col-span-5 bg-primary text-on-primary rounded-lg p-8 flex flex-col justify-between gap-6 shadow-sm">
+        <div class="flex flex-col gap-4">
+          <span class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-primary-hover font-label text-label-sm text-on-primary" data-design-text-token="label-sm">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">school</span>
+            <span>UP Virtual · Sede Coclé</span>
+          </span>
+          <h1 class="font-headline text-headline-lg text-on-primary text-balance" data-design-text-token="headline-lg">
+            Gestión de Labor Social Universitaria
+          </h1>
+          <div class="w-14 h-1 bg-surface rounded-full"></div>
+          <p class="font-body text-body-md text-primary-container text-pretty" data-design-text-token="body-md">
+            Administra inscripciones a proyectos comunitarios, registra tus horas de labor social y descarga tu certificado oficial con código QR verificable.
+          </p>
+        </div>
+
+        <!-- Fotografía de grupo de estudiantes -->
+        <div class="rounded-md overflow-hidden border border-primary-hover shadow-sm">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAklSYWhb4fdyPFwF5jmjtj7KzY_Bjed0Vh-jm0PSDw_XGa_dCpqcSCM922snIt2uGkjmvWTTlYSAgrLBuox8vgrCsSqW_lE0KccpwImquctvqxgz4ptDA_rK_pIGn6zEvEevLZDNTMFXCzy1APtgxiEYCznz6oEGGDLWJS9R8hNMTS-0qeHOhzY9G8PrEBYxF6i3FX8R_whLIwRTZb6GEqv1VcqWuhsD80PG_-P3Z_ALEZPbAOzSRugKntIoho-zUmIdo" alt="Grupo de estudiantes universitarios colaborando en labor social" class="w-full h-48 object-cover" data-stitch-original-src="aa4fdd44b6c31766===../../images/estudiantes_labor_social.jpg">
+        </div>
+      </section>
+
+      <!-- Columna derecha: Tarjeta de formulario de Login y Registro -->
+      <section class="lg:col-span-7 bg-surface border border-outline rounded-lg p-8 shadow-sm flex flex-col justify-center">
+        <!-- Selector de pestaña Acceso / Registro -->
+        <div class="flex items-center gap-2 p-1 rounded-md bg-surface-secondary border border-outline mb-6 self-start">
+          <button type="button" id="tabBtnLogin" onclick="switchAuthTab(&#39;login&#39;)" class="px-4 py-2 rounded font-label text-label-lg bg-primary text-on-primary transition-colors cursor-pointer">
+            <span data-design-text-token="label-lg">Iniciar sesión</span>
+          </button>
+          <button type="button" id="tabBtnRegister" onclick="switchAuthTab(&#39;register&#39;)" class="px-4 py-2 rounded font-label text-label-lg text-on-surface-secondary hover:text-on-surface transition-colors cursor-pointer">
+            <span data-design-text-token="label-lg">Registrarse</span>
+          </button>
+        </div>
+
+        <!-- PANEL: INICIAR SESIÓN -->
+        <div id="panelLogin">
+          <div class="mb-6">
+            <h2 class="font-headline text-headline-lg text-on-surface mb-2" data-design-text-token="headline-lg">Iniciar sesión</h2>
+            <div class="w-12 h-1 bg-primary rounded-full mb-3"></div>
+            <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">
+              Ingresa con tu correo institucional de la Universidad de Panamá.
+            </p>
+          </div>
+
+          <form id="loginForm" onsubmit="handleLogin(event)" class="flex flex-col gap-5">
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Correo institucional</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-secondary absolute left-3.5 pointer-events-none" aria-hidden="true">mail</span>
+                <input id="emailInput" type="email" required placeholder="usuario@up.ac.pa" class="w-full rounded border border-outline bg-surface pl-10 pr-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              </div>
+              <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Usa tu correo institucional (@up.ac.pa) para Administrador, Profesor o Estudiante.</span>
+            </label>
+
+            <label data-component-id="input-field-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Contraseña</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-[18px] text-on-surface-secondary absolute left-3.5 pointer-events-none" aria-hidden="true">lock</span>
+                <input id="passwordInput" type="password" required placeholder="Ingresa tu contraseña" class="w-full rounded border border-outline bg-surface pl-10 pr-11 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+                <button type="button" onclick="togglePassword()" aria-label="Mostrar u ocultar contraseña" class="absolute right-3 text-on-surface-secondary hover:text-primary cursor-pointer">
+                  <span id="eyeIcon" class="material-symbols-outlined text-[20px]">visibility</span>
+                </button>
+              </div>
+            </label>
+
+            <div id="loginError" class="hidden rounded bg-rejected-container text-on-rejected-container px-4 py-3 flex items-center gap-2 font-body text-body-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+              <span id="loginErrorText" data-design-text-token="body-sm">Credenciales inválidas.</span>
+            </div>
+
+            <div id="loginSuccess" class="hidden rounded bg-validated-container text-on-validated-container px-4 py-3 flex items-center gap-2 font-body text-body-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+              <span id="loginSuccessText" data-design-text-token="body-sm">Cuenta creada correctamente. Ya puedes iniciar sesión.</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-4">
+              <label class="inline-flex items-center gap-2 cursor-pointer">
+                <input type="checkbox" checked class="rounded border-outline text-primary focus:ring-primary">
+                <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Recordar sesión</span>
+              </label>
+              <button type="button" onclick="openRecoveryModal()" class="font-label text-label-sm text-primary hover:text-primary-hover underline cursor-pointer">
+                <span data-design-text-token="label-sm">¿Olvidaste tu contraseña?</span>
+              </button>
+            </div>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">login</span>
+              <span data-design-text-token="label-lg">Acceder al portal</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- PANEL: REGISTRARSE -->
+        <div id="panelRegister" class="hidden">
+          <div class="mb-5">
+            <h2 class="font-headline text-headline-lg text-on-surface mb-2" data-design-text-token="headline-lg">Crear cuenta institucional</h2>
+            <div class="w-12 h-1 bg-primary rounded-full mb-3"></div>
+            <p class="font-body text-body-md text-on-surface-secondary" data-design-text-token="body-md">
+              Registra tus datos para ingresar al sistema de Labor Social – Sede Coclé.
+            </p>
+          </div>
+
+          <form id="registerForm" onsubmit="handleRegister(event)" class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Nombre completo</span>
+                <input id="regName" type="text" required placeholder="Ej. Valeria Castillo" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Número de cédula</span>
+                <input id="regCedula" type="text" required placeholder="Ej. 2-748-1102" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-mono text-mono-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Correo institucional</span>
+              <input id="regEmail" type="email" required placeholder="nombre.apellido@up.ac.pa" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+              <span class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">Todos los usuarios (estudiantes, profesores y administradores) deben usar correo @up.ac.pa</span>
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <label class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Rol</span>
+                <select id="regRole" onchange="toggleRegRoleField()" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value="estudiante">Estudiante</option>
+                  <option value="profesor">Profesor</option>
+                  <option value="admin">Administrador</option>
+                </select>
+              </label>
+
+              <label id="regCareerWrap" class="flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Carrera</span>
+                <select id="regCareer" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value></option>
+                </select>
+              </label>
+
+              <label id="regFacultyWrap" class="hidden flex flex-col gap-1.5">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Facultad</span>
+                <select id="regFaculty" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+                  <option value></option>
+                </select>
+              </label>
+            </div>
+
+            <label class="flex flex-col gap-1.5">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">Contraseña</span>
+              <input id="regPassword" type="password" required minlength="6" placeholder="Mínimo 6 caracteres" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface placeholder:text-on-surface-secondary focus:border-primary focus:ring-1 focus:ring-primary">
+            </label>
+
+            <div id="registerError" class="hidden rounded bg-rejected-container text-on-rejected-container px-4 py-3 flex items-center gap-2 font-body text-body-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">error</span>
+              <span id="registerErrorText" data-design-text-token="body-sm">Error al registrar usuario.</span>
+            </div>
+
+            <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change cursor-pointer">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg">Registrarme en la plataforma</span>
+            </button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <!-- Modal recuperación de contraseña -->
+  <div id="recoveryModal" class="hidden fixed inset-0 z-50 bg-surface-dark-menu/60 flex items-center justify-center p-4">
+    <div class="bg-surface border border-outline rounded-lg max-w-md w-full p-6 shadow-xl flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Recuperar contraseña</h3>
+        <button type="button" onclick="closeRecoveryModal()" aria-label="Cerrar" class="text-on-surface-secondary hover:text-on-surface cursor-pointer">
+          <span class="material-symbols-outlined text-[22px]">close</span>
+        </button>
+      </div>
+      <p class="font-body text-body-sm text-on-surface-secondary" data-design-text-token="body-sm">
+        Ingresa tu correo institucional (@up.ac.pa) para restablecer tu contraseña.
+      </p>
+      <input id="recoveryEmail" type="email" placeholder="nombre@up.ac.pa" class="w-full rounded border border-outline bg-surface px-3.5 py-2.5 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+      <div id="recoveryError" class="hidden rounded bg-rejected-container text-on-rejected-container px-3.5 py-2.5 font-body text-body-sm"></div>
+      <div id="recoverySent" class="hidden rounded bg-validated-container text-on-validated-container px-3.5 py-2.5 font-body text-body-sm"></div>
+      <div id="recoveryResetStep" class="hidden flex flex-col gap-3 pt-2 border-t border-outline">
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-secondary">Código de verificación</span>
+          <input id="recoveryCodeInput" type="text" placeholder="Ej. 482910" class="w-full rounded border border-outline bg-surface px-3.5 py-2 font-mono text-mono-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+        <label class="flex flex-col gap-1">
+          <span class="font-label text-label-sm text-on-surface-secondary">Nueva contraseña (mínimo 6 caracteres)</span>
+          <input id="recoveryNewPass" type="password" minlength="6" placeholder="Nueva contraseña" class="w-full rounded border border-outline bg-surface px-3.5 py-2 font-body text-body-md text-on-surface focus:border-primary focus:ring-1 focus:ring-primary">
+        </label>
+      </div>
+      <div class="flex justify-end gap-2">
+        <button type="button" onclick="closeRecoveryModal()" class="px-4 py-2 rounded border border-outline text-on-surface font-label text-label-lg hover:bg-surface-secondary cursor-pointer">Cancelar</button>
+        <button id="recoverySendBtn" type="button" onclick="sendRecovery()" class="px-4 py-2 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover cursor-pointer">Enviar código</button>
+        <button id="recoveryConfirmBtn" type="button" onclick="confirmPasswordReset()" class="hidden px-4 py-2 rounded bg-validated text-on-primary font-label text-label-lg hover:opacity-90 cursor-pointer">Guardar nueva contraseña</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const DB_KEY = 'up_labor_social_db_v1';
+    const SESSION_KEY = 'up_labor_social_session';
+
+    const UPDATED_FACULTIES = [
+      { name: "Administración de Empresas y Contabilidad", careers: "Licenciatura en Administración de Empresas, Administración de Mercadeo, Promoción y Ventas, Administración de Recursos Humanos, Lic. en Contabilidad, Ingeniería en Operaciones y Logística Empresarial", active: true },
+      { name: "Administración Pública", careers: "Licenciatura en Administración Pública, Lic. en Administración Pública Aduanera, Lic. en Trabajo Social, Técnico en Gestión Municipal", active: true },
+      { name: "Bellas Artes", careers: "Licenciatura en Bellas Artes con especialización en Música", active: true },
+      { name: "Ciencias Agropecuarias", careers: "Licenciatura en Ingeniería Agroforestal", active: true },
+      { name: "Ciencias de la Educación", careers: "Licenciatura en Educación Preescolar, Educación Primaria, Lic. en Educación con especialización en Orientación Educativa y Profesional, Profesorado en Educación, Profesorado en Educación Media Diversificada", active: true },
+      { name: "Ciencias Naturales, Exactas y Tecnología", careers: "Ciencia y Tecnología de Alimentos, Lic. en Docencia de Matemáticas, Lic. en Matemática, Lic. en Docencia de Química, Lic. en Biología con orientación en Zoología, Lic. en Recursos Naturales y Ambiente, Lic. en Registros Médicos y Estadísticas de Salud", active: true },
+      { name: "Informática, Electrónica y Comunicación", careers: "Licenciatura en Ingeniería Informática, Lic. en Gerencia de Comercio Electrónico, Técnico en Seguridad e Informática Forense", active: true },
+      { name: "Ingeniería", careers: "Licenciatura en Ingeniería de Energías Renovables", active: true },
+      { name: "Odontología", careers: "Técnico en Asistencia Odontológica", active: true },
+      { name: "Derecho y Ciencias Políticas", careers: "Lic. en Derecho y Ciencias Políticas", active: true },
+      { name: "Economía", careers: "Lic. en Finanzas y Banca", active: true },
+      { name: "Enfermería", careers: "Lic. en Enfermería", active: true },
+      { name: "Humanidades", careers: "Lic. en Geografía e Historia, Lic. en Filosofía e Historia, Lic. en Turismo Alternativo, Lic. en Español, Lic. en Inglés, Lic. en Educación Física, Técnico en Comunicación en Inglés como Lengua Extranjera, Lic. en Humanidades con especialidad en Ética de la Inteligencia Artificial", active: true }
+    ];
+
+    const INITIAL_DB = {
+      users: [
+        { id: 1, name: 'Ana María Morales', email: 'admin.cocle@up.ac.pa', password: 'AdminCocle2026!', role: 'admin', faculty: 'Administración General', cedula: '2-700-0001', active: true }
+      ],
+      faculties: UPDATED_FACULTIES,
+      projects: [],
+      enrollments: [],
+      hourLogs: [],
+      certificates: []
+    };
+
+    function getDB() {
+      try {
+        const raw = localStorage.getItem(DB_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (!parsed.faculties || parsed.faculties.length === 0 || parsed.faculties.some(f => f.name === 'Arquitectura y Diseño')) {
+            parsed.faculties = UPDATED_FACULTIES;
+            localStorage.setItem(DB_KEY, JSON.stringify(parsed));
+          }
+          return parsed;
+        }
+        localStorage.setItem(DB_KEY, JSON.stringify(INITIAL_DB));
+      } catch (e) {}
+      return INITIAL_DB;
+    }
+
+    function saveDB(db) {
+      try { localStorage.setItem(DB_KEY, JSON.stringify(db)); } catch (e) {}
+    }
+
+    function switchAuthTab(tab) {
+      const pLogin = document.getElementById('panelLogin');
+      const pReg = document.getElementById('panelRegister');
+      const bLogin = document.getElementById('tabBtnLogin');
+      const bReg = document.getElementById('tabBtnRegister');
+      if (tab === 'register') {
+        pLogin.classList.add('hidden');
+        pReg.classList.remove('hidden');
+        bReg.classList.add('bg-primary', 'text-on-primary');
+        bReg.classList.remove('text-on-surface-secondary');
+        bLogin.classList.remove('bg-primary', 'text-on-primary');
+        bLogin.classList.add('text-on-surface-secondary');
+      } else {
+        pReg.classList.add('hidden');
+        pLogin.classList.remove('hidden');
+        bLogin.classList.add('bg-primary', 'text-on-primary');
+        bLogin.classList.remove('text-on-surface-secondary');
+        bReg.classList.remove('bg-primary', 'text-on-primary');
+        bReg.classList.add('text-on-surface-secondary');
+      }
+    }
+
+    function togglePassword() {
+      const input = document.getElementById('passwordInput');
+      const icon = document.getElementById('eyeIcon');
+      if (input.type === 'password') {
+        input.type = 'text';
+        icon.textContent = 'visibility_off';
+      } else {
+        input.type = 'password';
+        icon.textContent = 'visibility';
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const name = document.getElementById('regName').value.trim();
+      const cedula = document.getElementById('regCedula').value.trim();
+      const email = document.getElementById('regEmail').value.trim().toLowerCase();
+      const role = document.getElementById('regRole').value;
+      const careerSel = document.getElementById('regCareer');
+      const facultySel = document.getElementById('regFaculty');
+      const password = document.getElementById('regPassword').value;
+      const err = document.getElementById('registerError');
+      const errText = document.getElementById('registerErrorText');
+
+      if (!email.endsWith('@up.ac.pa')) {
+        errText.textContent = 'Todos los usuarios deben ingresar con correo institucional @up.ac.pa.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      let career = '';
+      let faculty = '';
+      if (role === 'estudiante') {
+        career = careerSel ? careerSel.value : '';
+        if (!career) {
+          errText.textContent = 'Selecciona tu carrera para completar el registro.';
+          err.classList.remove('hidden');
+          return;
+        }
+        const opt = careerSel.options[careerSel.selectedIndex];
+        faculty = (opt && opt.dataset.faculty) || '';
+      } else {
+        faculty = facultySel ? facultySel.value : '';
+        if (role === 'profesor' && !faculty) {
+          errText.textContent = 'Selecciona tu facultad para completar el registro.';
+          err.classList.remove('hidden');
+          return;
+        }
+      }
+
+      const db = getDB();
+      if (db.users.some(u => u.email.toLowerCase() === email)) {
+        errText.textContent = 'Ya existe una cuenta registrada con ese correo institucional.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      err.classList.add('hidden');
+      db.users.push({
+        id: Date.now(),
+        name,
+        cedula,
+        email,
+        password,
+        role,
+        career,
+        faculty,
+        active: true
+      });
+      saveDB(db);
+
+      document.getElementById('registerForm').reset();
+      toggleRegRoleField();
+      switchAuthTab('login');
+      document.getElementById('emailInput').value = email;
+      document.getElementById('loginSuccess').classList.remove('hidden');
+    }
+
+    function handleLogin(e) {
+      e.preventDefault();
+      const email = document.getElementById('emailInput').value.trim().toLowerCase();
+      const password = document.getElementById('passwordInput').value;
+      const err = document.getElementById('loginError');
+      const errText = document.getElementById('loginErrorText');
+      document.getElementById('loginSuccess').classList.add('hidden');
+
+      if (!email.endsWith('@up.ac.pa')) {
+        errText.textContent = 'Solo se permite el acceso con correo institucional @up.ac.pa.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      const db = getDB();
+      const user = db.users.find(u => u.email.toLowerCase() === email && u.password === password);
+
+      if (!user) {
+        errText.textContent = 'Correo o contraseña incorrectos. Verifica tus credenciales.';
+        err.classList.remove('hidden');
+        return;
+      }
+      if (!user.active) {
+        errText.textContent = 'Tu cuenta está desactivada. Contacta al administrador.';
+        err.classList.remove('hidden');
+        return;
+      }
+
+      err.classList.add('hidden');
+      try { localStorage.setItem(SESSION_KEY, JSON.stringify(user)); } catch (ex) {}
+
+      if (user.role === 'admin') {
+        window.location.href = '../admin-dashboard/PortalAdministrador.html';
+      } else if (user.role === 'estudiante') {
+        window.location.href = '../estudiante-portal/PortalEstudiante.html';
+      } else {
+        window.location.href = '../profesor-portal/PortalProfesor.html';
+      }
+    }
+
+    let pendingRecoveryEmail = '';
+    let pendingRecoveryCode = '';
+
+    function openRecoveryModal() {
+      pendingRecoveryEmail = '';
+      pendingRecoveryCode = '';
+      document.getElementById('recoveryEmail').value = '';
+      document.getElementById('recoveryCodeInput').value = '';
+      document.getElementById('recoveryNewPass').value = '';
+      document.getElementById('recoveryError').classList.add('hidden');
+      document.getElementById('recoverySent').classList.add('hidden');
+      document.getElementById('recoveryResetStep').classList.add('hidden');
+      document.getElementById('recoverySendBtn').classList.remove('hidden');
+      document.getElementById('recoveryConfirmBtn').classList.add('hidden');
+      document.getElementById('recoveryModal').classList.remove('hidden');
+    }
+
+    function closeRecoveryModal() {
+      document.getElementById('recoveryModal').classList.add('hidden');
+    }
+
+    function sendRecovery() {
+      const email = document.getElementById('recoveryEmail').value.trim().toLowerCase();
+      const errEl = document.getElementById('recoveryError');
+      const sentEl = document.getElementById('recoverySent');
+      errEl.classList.add('hidden');
+      sentEl.classList.add('hidden');
+
+      if (!email.endsWith('@up.ac.pa')) {
+        errEl.textContent = 'Ingresa un correo institucional válido terminado en @up.ac.pa.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const db = getDB();
+      const user = (db.users || []).find(u => u.email.toLowerCase() === email);
+      if (!user) {
+        errEl.textContent = 'No existe una cuenta registrada con ese correo institucional.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      pendingRecoveryEmail = email;
+      pendingRecoveryCode = String(Math.floor(100000 + Math.random() * 900000));
+      sentEl.innerHTML = `Modo prototipo (sin servidor de correo): tu código de verificación para <strong>${email}</strong> es <strong class="font-mono">${pendingRecoveryCode}</strong>.`;
+      sentEl.classList.remove('hidden');
+      document.getElementById('recoveryResetStep').classList.remove('hidden');
+      document.getElementById('recoverySendBtn').classList.add('hidden');
+      document.getElementById('recoveryConfirmBtn').classList.remove('hidden');
+    }
+
+    function confirmPasswordReset() {
+      const code = document.getElementById('recoveryCodeInput').value.trim();
+      const newPass = document.getElementById('recoveryNewPass').value;
+      const errEl = document.getElementById('recoveryError');
+      errEl.classList.add('hidden');
+
+      if (code !== pendingRecoveryCode) {
+        errEl.textContent = 'El código de verificación no coincide.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      if (!newPass || newPass.length < 6) {
+        errEl.textContent = 'La nueva contraseña debe tener al menos 6 caracteres.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      const db = getDB();
+      const user = (db.users || []).find(u => u.email.toLowerCase() === pendingRecoveryEmail);
+      if (user) {
+        user.password = newPass;
+        saveDB(db);
+      }
+      closeRecoveryModal();
+      const okEl = document.getElementById('loginSuccess');
+      const okTxt = document.getElementById('loginSuccessText');
+      if (okEl && okTxt) {
+        okTxt.textContent = 'Contraseña actualizada correctamente. Ya puedes iniciar sesión.';
+        okEl.classList.remove('hidden');
+      }
+    }
+
+    function toggleRegRoleField() {
+      const role = document.getElementById('regRole').value;
+      const careerWrap = document.getElementById('regCareerWrap');
+      const facultyWrap = document.getElementById('regFacultyWrap');
+      if (role === 'estudiante') {
+        if (careerWrap) careerWrap.classList.remove('hidden');
+        if (facultyWrap) facultyWrap.classList.add('hidden');
+      } else {
+        if (careerWrap) careerWrap.classList.add('hidden');
+        if (facultyWrap) facultyWrap.classList.remove('hidden');
+      }
+    }
+
+    function syncRegisterFaculties() {
+      const db = getDB();
+      const facSelect = document.getElementById('regFaculty');
+      const carSelect = document.getElementById('regCareer');
+      const activeFacs = (db.faculties || []).filter(f => f.active !== false);
+
+      if (facSelect) {
+        const currentFac = facSelect.value;
+        facSelect.innerHTML = '<option value=""></option>' + activeFacs.map(f => `<option value="${f.name}">${f.name}</option>`).join('');
+        if (currentFac && activeFacs.some(f => f.name === currentFac)) facSelect.value = currentFac;
+      }
+
+      if (carSelect) {
+        const currentCar = carSelect.value;
+        const groupsHtml = activeFacs.map(f => {
+          const careers = (f.careers || '').split(',').map(c => c.trim()).filter(Boolean);
+          if (careers.length === 0) return '';
+          return `<optgroup label="${f.name}">${careers.map(c => `<option value="${c}" data-faculty="${f.name}">${c}</option>`).join('')}</optgroup>`;
+        }).join('');
+        carSelect.innerHTML = '<option value=""></option>' + groupsHtml;
+        if (currentCar) carSelect.value = currentCar;
+      }
+    }
+
+    window.addEventListener('storage', function(ev) {
+      if (ev.key === DB_KEY) {
+        syncRegisterFaculties();
+      }
+    });
+
+    getDB();
+    syncRegisterFaculties();
+    toggleRegRoleField();
+  </script>
+
+
+</body></html>
