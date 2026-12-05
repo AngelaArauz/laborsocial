@@ -308,7 +308,7 @@ export const ProfessorPortal: React.FC = () => {
   ).length;
 
   return (
-    <div className="bg-surface-secondary text-on-surface font-body min-h-screen flex">
+    <div className="bg-surface-secondary text-on-surface font-body min-h-screen w-full max-w-full overflow-x-hidden flex flex-col lg:flex-row">
       {/* Fondo oscuro para menú móvil */}
       {mobileMenuOpen && (
         <div
@@ -394,20 +394,20 @@ export const ProfessorPortal: React.FC = () => {
       </aside>
 
       {/* Contenido principal */}
-      <div className={`flex-1 flex flex-col min-w-0 transition-all duration-200 ${sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
+      <div className={`flex-1 flex flex-col min-w-0 w-full transition-all duration-200 ${sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
         {/* Header blanco */}
-        <header className="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3 shrink-0">
+        <header className="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-3 sm:px-6 flex items-center justify-between gap-2 sm:gap-4 w-full min-w-0">
+          <div className="flex items-center gap-2 sm:gap-3 shrink-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Abrir menú"
-              className="lg:hidden w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer shrink-0"
+              className="lg:hidden w-9 h-9 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer shrink-0"
             >
               <span className="material-symbols-outlined text-[24px]">menu</span>
             </button>
           </div>
-          <div className="flex-1 flex items-center justify-center">
+          <div className="flex-1 min-w-0 flex items-center justify-center px-1">
             {searchOpen ? (
               <div className="w-full max-w-md flex items-center gap-2">
                 <input
@@ -415,7 +415,7 @@ export const ProfessorPortal: React.FC = () => {
                   autoFocus
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Buscar estudiante, cédula o proyecto..."
+                  placeholder="Buscar estudiante o proyecto..."
                   className="w-full rounded border border-outline bg-surface px-3 py-1.5 font-body text-body-sm focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"
                 />
                 <button
@@ -425,19 +425,19 @@ export const ProfessorPortal: React.FC = () => {
                     setSearchQuery('');
                   }}
                   aria-label="Cerrar búsqueda"
-                  className="text-on-surface-secondary hover:text-on-surface cursor-pointer"
+                  className="text-on-surface-secondary hover:text-on-surface cursor-pointer shrink-0"
                 >
                   <span className="material-symbols-outlined text-[20px]">close</span>
                 </button>
               </div>
             ) : (
-              <span className="font-headline text-title-md text-primary truncate">
-                Portal Docente · {user.faculty || 'Sede Coclé'}
+              <span className="font-headline text-title-sm sm:text-title-md text-primary truncate text-center block max-w-full">
+                Portal Docente <span className="hidden sm:inline">· {user.faculty || 'Sede Coclé'}</span>
               </span>
             )}
           </div>
 
-          <div className="flex items-center gap-2 relative">
+          <div className="flex items-center gap-1 sm:gap-2 shrink-0 relative">
             <button
               type="button"
               onClick={() => {
@@ -447,7 +447,7 @@ export const ProfessorPortal: React.FC = () => {
                 setProfileMenuOpen(false);
               }}
               aria-label="Buscar"
-              className="w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]">search</span>
             </button>
@@ -460,7 +460,7 @@ export const ProfessorPortal: React.FC = () => {
                 setProfileMenuOpen(false);
               }}
               aria-label="Notificaciones"
-              className="relative w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"
+              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]">notifications</span>
               {pendingEvidencesCount > 0 && (
@@ -469,7 +469,7 @@ export const ProfessorPortal: React.FC = () => {
             </button>
 
             {notifMenuOpen && (
-              <div className="absolute right-24 top-14 w-80 rounded-md bg-surface border border-outline shadow-xl py-2 z-50">
+              <div className="absolute right-0 sm:right-20 top-14 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-md bg-surface border border-outline shadow-xl py-2 z-50">
                 <div className="px-4 py-2.5 border-b border-outline">
                   <span className="font-label text-label-lg text-on-surface">
                     Evidencias por revisar
@@ -513,7 +513,7 @@ export const ProfessorPortal: React.FC = () => {
                 setProfileMenuOpen(false);
               }}
               aria-label="Mensajes"
-              className="relative w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"
+              className="relative w-9 h-9 sm:w-10 sm:h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer"
             >
               <span className="material-symbols-outlined text-[20px]">chat_bubble_outline</span>
               {unreadMsgCount > 0 && (
@@ -524,7 +524,7 @@ export const ProfessorPortal: React.FC = () => {
             </button>
 
             {msgMenuOpen && (
-              <div className="absolute right-12 top-14 w-80 rounded-md bg-surface border border-outline shadow-xl py-2 z-50">
+              <div className="absolute right-0 sm:right-10 top-14 w-72 sm:w-80 max-w-[calc(100vw-2rem)] rounded-md bg-surface border border-outline shadow-xl py-2 z-50">
                 <div className="px-4 py-2.5 border-b border-outline flex items-center justify-between gap-2">
                   <span className="font-label text-label-lg text-on-surface">
                     Avisos de Administración
@@ -577,16 +577,16 @@ export const ProfessorPortal: React.FC = () => {
                 setNotifMenuOpen(false);
               }}
               aria-label="Menú de perfil"
-              className="ml-2 w-10 h-10 rounded-full bg-primary text-on-primary font-label text-label-lg flex items-center justify-center hover:bg-primary-hover cursor-pointer"
+              className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-primary text-on-primary font-label text-label-sm sm:text-label-lg flex items-center justify-center hover:bg-primary-hover cursor-pointer"
             >
               <span>{initials}</span>
             </button>
 
             {profileMenuOpen && (
-              <div className="absolute right-0 top-14 w-64 rounded-md bg-surface-dark-menu text-on-surface-dark-menu shadow-xl py-2 z-50">
+              <div className="absolute right-0 top-14 w-60 sm:w-64 max-w-[calc(100vw-2rem)] rounded-md bg-surface-dark-menu text-on-surface-dark-menu shadow-xl py-2 z-50">
                 <div className="px-4 py-3 border-b border-on-surface-secondary/30">
                   <p className="font-label text-label-lg text-on-surface-dark-menu">{user.name}</p>
-                  <p className="font-body text-body-sm text-outline">{user.email}</p>
+                  <p className="font-body text-body-sm text-outline truncate">{user.email}</p>
                 </div>
                 <button
                   type="button"
@@ -626,34 +626,34 @@ export const ProfessorPortal: React.FC = () => {
         </header>
 
         {/* Banner curvo */}
-        <div className="bg-primary text-on-primary px-6 pt-6 pb-8 rounded-b-xl">
-          <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-4">
-            <div>
+        <div className="bg-primary text-on-primary px-4 sm:px-6 pt-5 pb-6 sm:pb-8 rounded-b-xl w-full">
+          <div className="max-w-7xl w-full mx-auto flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="min-w-0 flex-1">
               {activeTab === 'dashboard' && (
-                <p className="font-label text-label-sm text-primary-container uppercase tracking-wide">
+                <p className="font-label text-label-sm text-primary-container uppercase tracking-wide truncate">
                   Portal Profesor · CRU Coclé · {period.year} · {period.term}
                 </p>
               )}
-              <h1 className="font-headline text-display-lg text-on-primary mt-1">
+              <h1 className="font-headline text-headline-lg sm:text-display-lg text-on-primary mt-1">
                 {titles[activeTab]}
               </h1>
               <div className="w-16 h-1 bg-surface rounded-full mt-2" />
             </div>
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2 sm:gap-3">
               <button
                 type="button"
                 onClick={() => setExcelModalOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2.5 rounded bg-primary-hover border border-on-primary/30 text-on-primary font-label text-label-lg hover:bg-surface hover:text-primary transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2 sm:py-2.5 rounded bg-primary-hover border border-on-primary/30 text-on-primary font-label text-label-sm sm:text-label-lg hover:bg-surface hover:text-primary transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   table_view
                 </span>
-                <span>Exportar reporte Excel</span>
+                <span>Exportar Excel</span>
               </button>
               <button
                 type="button"
                 onClick={openNewProjectModal}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded bg-surface text-primary font-label text-label-lg hover:bg-primary-container transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-2 sm:py-2.5 rounded bg-surface text-primary font-label text-label-sm sm:text-label-lg hover:bg-primary-container transition-colors cursor-pointer"
               >
                 <span className="material-symbols-outlined text-[18px]" aria-hidden="true">
                   add_circle
@@ -664,7 +664,7 @@ export const ProfessorPortal: React.FC = () => {
           </div>
         </div>
 
-        <main className={`flex-1 max-w-7xl w-full mx-auto flex flex-col ${densityClass}`}>
+        <main className={`flex-1 max-w-7xl w-full mx-auto flex flex-col min-w-0 px-4 sm:px-6 py-5 sm:py-6 gap-6`}>
           {/* TAB 0: DASHBOARD DOCENTE */}
           {activeTab === 'dashboard' && (
             <section className="flex flex-col gap-6">
