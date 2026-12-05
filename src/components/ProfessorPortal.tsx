@@ -16,6 +16,7 @@ export const ProfessorPortal: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<ProfTab>('dashboard');
   const [sidebarCollapsed, setSidebarCollapsed] = useState(prefs.sidebar === 'collapsed');
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [profileMenuOpen, setProfileMenuOpen] = useState(false);
   const [msgMenuOpen, setMsgMenuOpen] = useState(false);
   const [notifMenuOpen, setNotifMenuOpen] = useState(false);
@@ -308,27 +309,47 @@ export const ProfessorPortal: React.FC = () => {
 
   return (
     <div className="bg-surface-secondary text-on-surface font-body min-h-screen flex">
-      {/* Barra lateral fija azul marino */}
+      {/* Fondo oscuro para menú móvil */}
+      {mobileMenuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-black/50 lg:hidden"
+          onClick={() => setMobileMenuOpen(false)}
+        />
+      )}
+
+      {/* Barra lateral fija azul marino / Drawer móvil */}
       <aside
         className={`${
           sidebarCollapsed ? 'w-20' : 'w-64'
-        } bg-primary text-on-primary sticky top-0 h-screen z-40 flex flex-col justify-between shrink-0 transition-all duration-150`}
+        } bg-primary text-on-primary fixed inset-y-0 left-0 z-50 transform ${
+          mobileMenuOpen ? 'translate-x-0' : '-translate-x-full'
+        } lg:translate-x-0 h-screen flex flex-col justify-between shrink-0 transition-all duration-200 shadow-xl lg:shadow-none`}
       >
         <div>
-          <div className="h-16 px-5 flex items-center gap-3 border-b border-primary-hover">
-            <div className="w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center font-headline font-bold text-title-md shrink-0">
-              UP
-            </div>
-            {!sidebarCollapsed && (
-              <div className="overflow-hidden">
-                <p className="font-headline text-label-lg text-on-primary leading-tight whitespace-nowrap">
-                  UP Labor Social
-                </p>
-                <p className="font-body text-label-sm text-primary-container whitespace-nowrap">
-                  Sede Coclé
-                </p>
+          <div className="h-16 px-5 flex items-center justify-between border-b border-primary-hover">
+            <div className="flex items-center gap-3 overflow-hidden">
+              <div className="w-9 h-9 rounded-full bg-surface text-primary flex items-center justify-center font-headline font-bold text-title-md shrink-0">
+                UP
               </div>
-            )}
+              {!sidebarCollapsed && (
+                <div className="overflow-hidden">
+                  <p className="font-headline text-label-lg text-on-primary leading-tight whitespace-nowrap">
+                    UP Labor Social
+                  </p>
+                  <p className="font-body text-label-sm text-primary-container whitespace-nowrap">
+                    Sede Coclé
+                  </p>
+                </div>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Cerrar menú"
+              className="lg:hidden text-on-primary hover:text-primary-container cursor-pointer"
+            >
+              <span className="material-symbols-outlined text-[22px]">close</span>
+            </button>
           </div>
 
           <button
@@ -352,7 +373,10 @@ export const ProfessorPortal: React.FC = () => {
               <button
                 key={item.id}
                 type="button"
-                onClick={() => setActiveTab(item.id)}
+                onClick={() => {
+                  setActiveTab(item.id);
+                  setMobileMenuOpen(false);
+                }}
                 className={`w-full flex items-center gap-3 px-3.5 py-2.5 rounded font-label text-label-lg transition-colors cursor-pointer ${
                   activeTab === item.id
                     ? 'bg-primary-hover text-on-primary'
@@ -370,9 +394,19 @@ export const ProfessorPortal: React.FC = () => {
       </aside>
 
       {/* Contenido principal */}
-      <div className="flex-1 flex flex-col min-w-0">
+      <div className={`flex-1 flex flex-col min-w-0 transition-all duration-200 ${sidebarCollapsed ? 'lg:pl-20' : 'lg:pl-64'}`}>
         {/* Header blanco */}
-        <header className="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-6 flex items-center justify-between gap-4">
+        <header className="sticky top-0 z-30 h-16 bg-surface border-b border-outline px-4 sm:px-6 flex items-center justify-between gap-4">
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => setMobileMenuOpen(true)}
+              aria-label="Abrir menú"
+              className="lg:hidden w-10 h-10 rounded-full text-on-surface-secondary hover:bg-surface-secondary hover:text-primary flex items-center justify-center cursor-pointer shrink-0"
+            >
+              <span className="material-symbols-outlined text-[24px]">menu</span>
+            </button>
+          </div>
           <div className="flex-1 flex items-center justify-center">
             {searchOpen ? (
               <div className="w-full max-w-md flex items-center gap-2">
