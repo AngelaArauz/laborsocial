@@ -219,6 +219,15 @@ export const ProfessorPortal: React.FC = () => {
     showToast(`Evidencia de ${target.studentName} enviada a Administración.`, 'success');
   };
 
+  const handleDeleteEvidence = (logId: number) => {
+    if (!window.confirm('¿Deseas eliminar este registro de evidencia?')) return;
+    updateDB((prev) => ({
+      ...prev,
+      hourLogs: (prev.hourLogs || []).filter((l) => l.id !== logId),
+    }));
+    showToast('Evidencia eliminada correctamente.', 'info');
+  };
+
   const handleSendAnnouncement = (e: React.FormEvent) => {
     e.preventDefault();
     if (!msgTitle.trim() || !msgBody.trim()) return;
@@ -1018,19 +1027,45 @@ export const ProfessorPortal: React.FC = () => {
                                   )}
                                 </td>
                                 <td className="px-4 py-3.5">
-                                  {l.status === 'Enviado a Profesor' ? (
-                                    <button
-                                      type="button"
-                                      onClick={() => handleForwardToAdmin(l.id)}
-                                      className="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover cursor-pointer"
-                                    >
-                                      Enviar a Admin para validación
-                                    </button>
-                                  ) : (
-                                    <span className="font-body text-label-sm text-on-surface-secondary">
-                                      {l.status === 'Pendiente' ? 'En revisión Admin' : l.status}
-                                    </span>
-                                  )}
+                                  <div className="flex items-center gap-2">
+                                    {l.status === 'Enviado a Profesor' ? (
+                                      <>
+                                        <button
+                                          type="button"
+                                          onClick={() => handleForwardToAdmin(l.id)}
+                                          className="px-3 py-1.5 rounded bg-primary text-on-primary font-label text-label-sm hover:bg-primary-hover cursor-pointer"
+                                        >
+                                          Enviar a Admin
+                                        </button>
+                                        <button
+                                          type="button"
+                                          onClick={() => handleDeleteEvidence(l.id)}
+                                          className="px-2 py-1.5 rounded border border-outline text-rejected hover:bg-rejected-container/30 font-label text-label-sm cursor-pointer"
+                                          title="Eliminar evidencia"
+                                        >
+                                          Borrar
+                                        </button>
+                                      </>
+                                    ) : (
+                                      <>
+                                        <span className="font-body text-label-sm text-on-surface-secondary">
+                                          {l.status === 'Pendiente' ? 'En revisión Admin' : l.status}
+                                        </span>
+                                        {l.status !== 'Validado' && (
+                                          <button
+                                            type="button"
+                                            onClick={() => handleDeleteEvidence(l.id)}
+                                            className="p-1 rounded text-rejected hover:bg-rejected-container/30 cursor-pointer"
+                                            title="Eliminar evidencia"
+                                          >
+                                            <span className="material-symbols-outlined text-[16px]">
+                                              delete
+                                            </span>
+                                          </button>
+                                        )}
+                                      </>
+                                    )}
+                                  </div>
                                 </td>
                               </tr>
                             );

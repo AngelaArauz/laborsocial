@@ -44,7 +44,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Load from Supabase on mount
   useEffect(() => {
     fetchStateFromSupabase().then((remoteDb) => {
-      if (remoteDb && remoteDb.users && remoteDb.users.length > 0) {
+      if (remoteDb && remoteDb.users) {
         setDb(remoteDb);
         saveDBToStorage(remoteDb);
       }

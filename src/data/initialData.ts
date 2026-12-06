@@ -1,7 +1,7 @@
 import { Database, DegreeLevel, Faculty, PortalPreferences, User } from '../types';
 
-export const DB_KEY = 'up_labor_social_db_v1';
-export const SESSION_KEY = 'up_labor_social_session';
+export const DB_KEY = 'up_labor_social_db_v3';
+export const SESSION_KEY = 'up_labor_social_session_v3';
 
 export const UPDATED_FACULTIES: Faculty[] = [
   {
@@ -85,201 +85,19 @@ export const DEFAULT_DEGREE_LEVELS: DegreeLevel[] = [
 ];
 
 export const INITIAL_DB: Database = {
-  users: [
-    {
-      id: 1,
-      name: 'Ana María Morales',
-      email: 'admin.cocle@up.ac.pa',
-      password: 'AdminCocle2026!',
-      role: 'admin',
-      faculty: 'Administración General',
-      cedula: '2-700-0001',
-      indice: 'Coordinadora Sede Coclé',
-      active: true,
-    },
-    {
-      id: 2,
-      name: 'Prof. Ricardo Mendoza',
-      email: 'ricardo.mendoza@up.ac.pa',
-      password: 'ProfCocle2026!',
-      role: 'profesor',
-      faculty: 'Informática, Electrónica y Comunicación',
-      cedula: '2-712-0348',
-      bio: 'Docente coordinador de alfabetización digital y soporte tecnológico comunitario en el CRU de Coclé.',
-      active: true,
-    },
-    {
-      id: 3,
-      name: 'Valeria Castillo',
-      email: 'valeria.castillo@up.ac.pa',
-      password: 'EstCocle2026!',
-      role: 'estudiante',
-      faculty: 'Informática, Electrónica y Comunicación',
-      career: 'Licenciatura en Ingeniería Informática',
-      cedula: '2-748-1102',
-      indice: '2.65',
-      active: true,
-    },
-    {
-      id: 4,
-      name: 'Carlos Domínguez',
-      email: 'carlos.dominguez@up.ac.pa',
-      password: 'EstCocle2026!',
-      role: 'estudiante',
-      faculty: 'Informática, Electrónica y Comunicación',
-      career: 'Licenciatura en Ingeniería Informática',
-      cedula: '2-751-0894',
-      indice: '2.38',
-      active: true,
-    },
-  ],
+  users: [],
   faculties: UPDATED_FACULTIES,
   degreeLevels: DEFAULT_DEGREE_LEVELS,
   careerHours: {},
   hourRules: { tecnico: 65, licenciatura: 130 },
-  projects: [
-    {
-      id: 101,
-      title: 'Alfabetización Digital en Escuelas Rurales de Penonomé',
-      professorId: 2,
-      professorName: 'Prof. Ricardo Mendoza',
-      faculty: 'Informática, Electrónica y Comunicación',
-      targetCareer: '',
-      place: 'Penonomé Centro y Chiguirí Arriba',
-      mode: 'Presencial',
-      schedule: 'Sábados 8:00 a.m. - 12:00 p.m.',
-      totalSeats: 12,
-      available: 10,
-      hours: 40,
-      status: 'Activo',
-    },
-    {
-      id: 102,
-      title: 'Mantenimiento de Equipos Informáticos Comunitarios',
-      professorId: 2,
-      professorName: 'Prof. Ricardo Mendoza',
-      faculty: 'Informática, Electrónica y Comunicación',
-      targetCareer: 'Licenciatura en Ingeniería Informática',
-      place: 'Biblioteca Pública de Aguadulce',
-      mode: 'Presencial',
-      schedule: 'Viernes 1:00 p.m. - 5:00 p.m.',
-      totalSeats: 8,
-      available: 7,
-      hours: 30,
-      status: 'Activo',
-    },
-    {
-      id: 103,
-      title: 'Jornada de Reforzamiento Escolar y Lectoescritura',
-      professorId: 2,
-      professorName: 'Prof. Ricardo Mendoza',
-      faculty: 'Ciencias de la Educación',
-      targetCareer: '',
-      place: 'Corregimiento de Antón',
-      mode: 'Presencial',
-      schedule: 'Jueves 2:00 p.m. - 5:00 p.m.',
-      totalSeats: 15,
-      available: 15,
-      hours: 25,
-      status: 'Activo',
-    },
-  ],
-  enrollments: [
-    {
-      id: 201,
-      projectId: 101,
-      projectTitle: 'Alfabetización Digital en Escuelas Rurales de Penonomé',
-      studentId: 3,
-      studentName: 'Valeria Castillo',
-      cedula: '2-748-1102',
-      faculty: 'Informática, Electrónica y Comunicación',
-      professorName: 'Prof. Ricardo Mendoza',
-      status: 'Aprobada',
-    },
-    {
-      id: 202,
-      projectId: 102,
-      projectTitle: 'Mantenimiento de Equipos Informáticos Comunitarios',
-      studentId: 4,
-      studentName: 'Carlos Domínguez',
-      cedula: '2-751-0894',
-      faculty: 'Informática, Electrónica y Comunicación',
-      professorName: 'Prof. Ricardo Mendoza',
-      status: 'Por aprobar',
-    },
-  ],
-  hourLogs: [
-    {
-      id: 301,
-      studentId: 3,
-      studentName: 'Valeria Castillo',
-      cedula: '2-748-1102',
-      professorName: 'Prof. Ricardo Mendoza',
-      faculty: 'Informática, Electrónica y Comunicación',
-      projectTitle: 'Alfabetización Digital en Escuelas Rurales de Penonomé',
-      description: 'Capacitación básica en ofimática para docentes rurales',
-      evidence: 'acta_asistencia_penonome.pdf',
-      date: '14/10/2026',
-      hours: 40,
-      status: 'Validado',
-    },
-    {
-      id: 302,
-      studentId: 3,
-      studentName: 'Valeria Castillo',
-      cedula: '2-748-1102',
-      professorName: 'Prof. Ricardo Mendoza',
-      faculty: 'Informática, Electrónica y Comunicación',
-      projectTitle: 'Alfabetización Digital en Escuelas Rurales de Penonomé',
-      description: 'Taller práctico de herramientas educativas en línea',
-      evidence: 'evidencia_chiguiri_taller.pdf',
-      date: '05/11/2026',
-      hours: 20,
-      status: 'Pendiente',
-    },
-    {
-      id: 303,
-      studentId: 4,
-      studentName: 'Carlos Domínguez',
-      cedula: '2-751-0894',
-      professorName: 'Prof. Ricardo Mendoza',
-      faculty: 'Informática, Electrónica y Comunicación',
-      projectTitle: 'Mantenimiento de Equipos Informáticos Comunitarios',
-      description: 'Diagnóstico preventivo de 14 computadoras de laboratorio',
-      evidence: 'bitacora_aguadulce.pdf',
-      date: '12/11/2026',
-      hours: 15,
-      status: 'Enviado a Profesor',
-    },
-  ],
+  projects: [],
+  enrollments: [],
+  hourLogs: [],
   certificates: [],
   finalReports: [],
-  announcements: [
-    {
-      id: 401,
-      audience: 'ambos',
-      title: 'Cierre de recepción de evidencias – II Semestre 2026',
-      body: 'Se recuerda a profesores y estudiantes del CRU Coclé cargar todas las evidencias de horas antes del 15 de diciembre para el cierre de actas.',
-      sender: 'Ana María Morales',
-      senderRole: 'admin',
-      date: '18 nov 2026',
-      readByProf: false,
-      readByEst: false,
-    },
-  ],
-  adminNotifications: [
-    {
-      id: 501,
-      role: 'profesor',
-      professorName: 'Prof. Ricardo Mendoza',
-      studentName: 'Valeria Castillo',
-      projectTitle: 'Alfabetización Digital en Escuelas Rurales de Penonomé',
-      hours: 20,
-      date: '05/11/2026',
-      read: false,
-    },
-  ],
-  academicPeriod: { year: '2026', term: 'II Semestre' },
+  announcements: [],
+  adminNotifications: [],
+  academicPeriod: { year: '2026', term: 'I Semestre' },
 };
 
 export const DEFAULT_PREFS: PortalPreferences = {
@@ -374,6 +192,12 @@ export function triggerDirectDownload(dataUrl?: string, fileName = 'archivo.pdf'
 
 export function loadDBFromStorage(): Database {
   try {
+    // Clean all prior versions to ensure no legacy mock evidences or users remain
+    localStorage.removeItem('up_labor_social_db_v1');
+    localStorage.removeItem('up_labor_social_db_v2');
+    localStorage.removeItem('up_labor_social_session');
+    localStorage.removeItem('up_labor_social_session_v2');
+
     const raw = localStorage.getItem(DB_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Database;
@@ -400,6 +224,8 @@ export function saveDBToStorage(db: Database): void {
 
 export function loadSessionFromStorage(): User | null {
   try {
+    localStorage.removeItem('up_labor_social_session');
+    localStorage.removeItem('up_labor_social_session_v2');
     const raw = localStorage.getItem(SESSION_KEY);
     if (raw) return JSON.parse(raw) as User;
   } catch {

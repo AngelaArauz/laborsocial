@@ -197,6 +197,31 @@ export const AdminPortal: React.FC = () => {
     }
   };
 
+  const handleDeleteEvidence = (id: number) => {
+    if (!window.confirm('¿Deseas eliminar este registro de evidencia permanentemente?')) return;
+    updateDB((prev) => ({
+      ...prev,
+      hourLogs: (prev.hourLogs || []).filter((h) => h.id !== id),
+    }));
+    setSelectedValIds((prev) => prev.filter((valId) => valId !== id));
+    showToast('Evidencia eliminada correctamente.', 'info');
+  };
+
+  const handleBatchDeleteEvidences = () => {
+    if (selectedValIds.length === 0) {
+      showToast('Selecciona al menos un registro para eliminar.', 'info');
+      return;
+    }
+    if (!window.confirm(`¿Deseas eliminar permanentemente los ${selectedValIds.length} registros seleccionados?`)) return;
+    const setIds = new Set(selectedValIds);
+    updateDB((prev) => ({
+      ...prev,
+      hourLogs: (prev.hourLogs || []).filter((h) => !setIds.has(h.id)),
+    }));
+    setSelectedValIds([]);
+    showToast(`${setIds.size} evidencia(s) eliminada(s).`, 'info');
+  };
+
   const handleConfirmReject = () => {
     const reason = rejectReason.trim();
     if (!reason) {
@@ -1039,6 +1064,16 @@ export const AdminPortal: React.FC = () => {
                     <span className="material-symbols-outlined text-[18px]">done_all</span>
                     <span>Validar seleccionados</span>
                   </button>
+                  {selectedValIds.length > 0 && (
+                    <button
+                      type="button"
+                      onClick={handleBatchDeleteEvidences}
+                      className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded border border-rejected/40 text-rejected hover:bg-rejected-container/30 font-label text-label-md cursor-pointer"
+                    >
+                      <span className="material-symbols-outlined text-[18px]">delete</span>
+                      <span>Borrar ({selectedValIds.length})</span>
+                    </button>
+                  )}
                 </div>
               </div>
 
@@ -1192,6 +1227,14 @@ export const AdminPortal: React.FC = () => {
                                 className="px-2.5 py-1 rounded bg-rejected text-on-primary font-label text-label-sm cursor-pointer"
                               >
                                 Rechazar
+                              </button>
+                              <button
+                                type="button"
+                                onClick={() => handleDeleteEvidence(v.id)}
+                                className="p-1 rounded border border-outline text-rejected hover:bg-rejected-container/30 cursor-pointer"
+                                title="Eliminar evidencia permanentemente"
+                              >
+                                <span className="material-symbols-outlined text-[16px]">delete</span>
                               </button>
                             </div>
                           </td>

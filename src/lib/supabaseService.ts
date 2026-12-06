@@ -28,8 +28,8 @@ export async function fetchDatabaseFromSupabase(): Promise<Database | null> {
       supabase.from('app_metadata').select('*'),
     ]);
 
-    // If users table is empty or errored, return null so we use initial/local data
-    if (usersRes.error || !usersRes.data || usersRes.data.length === 0) {
+    // If users query errored or table is not ready, return null so we use initial/local fallback
+    if (usersRes.error || !usersRes.data) {
       return null;
     }
 
@@ -192,7 +192,11 @@ export async function fetchDatabaseFromSupabase(): Promise<Database | null> {
 export async function saveDatabaseToSupabase(db: Database): Promise<void> {
   try {
     // 1. Users
-    if (db.users && db.users.length > 0) {
+    const userIds = (db.users || []).map((u) => u.id);
+    if (userIds.length === 0) {
+      await supabase.from('users').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('users').delete().not('id', 'in', `(${userIds.join(',')})`);
       const rows = db.users.map((u) => ({
         id: u.id,
         name: u.name,
@@ -222,7 +226,11 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
     }
 
     // 3. Projects
-    if (db.projects) {
+    const projectIds = (db.projects || []).map((p) => p.id);
+    if (projectIds.length === 0) {
+      await supabase.from('projects').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('projects').delete().not('id', 'in', `(${projectIds.join(',')})`);
       const rows = db.projects.map((p) => ({
         id: p.id,
         title: p.title,
@@ -238,11 +246,15 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
         hours: p.hours,
         status: p.status,
       }));
-      if (rows.length > 0) await supabase.from('projects').upsert(rows, { onConflict: 'id' });
+      await supabase.from('projects').upsert(rows, { onConflict: 'id' });
     }
 
     // 4. Enrollments
-    if (db.enrollments) {
+    const enrollIds = (db.enrollments || []).map((e) => e.id);
+    if (enrollIds.length === 0) {
+      await supabase.from('enrollments').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('enrollments').delete().not('id', 'in', `(${enrollIds.join(',')})`);
       const rows = db.enrollments.map((e) => ({
         id: e.id,
         project_id: e.projectId,
@@ -254,11 +266,15 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
         professor_name: e.professorName,
         status: e.status,
       }));
-      if (rows.length > 0) await supabase.from('enrollments').upsert(rows, { onConflict: 'id' });
+      await supabase.from('enrollments').upsert(rows, { onConflict: 'id' });
     }
 
-    // 5. Hour Logs
-    if (db.hourLogs) {
+    // 5. Hour Logs (Evidencias de estudiantes)
+    const hourLogIds = (db.hourLogs || []).map((h) => h.id);
+    if (hourLogIds.length === 0) {
+      await supabase.from('hour_logs').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('hour_logs').delete().not('id', 'in', `(${hourLogIds.join(',')})`);
       const rows = db.hourLogs.map((h) => ({
         id: h.id,
         student_id: h.studentId,
@@ -275,11 +291,15 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
         status: h.status,
         reject_reason: h.rejectReason,
       }));
-      if (rows.length > 0) await supabase.from('hour_logs').upsert(rows, { onConflict: 'id' });
+      await supabase.from('hour_logs').upsert(rows, { onConflict: 'id' });
     }
 
     // 6. Certificates
-    if (db.certificates) {
+    const certIds = (db.certificates || []).map((c) => c.id);
+    if (certIds.length === 0) {
+      await supabase.from('certificates').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('certificates').delete().not('id', 'in', `(${certIds.join(',')})`);
       const rows = db.certificates.map((c) => ({
         id: c.id,
         student_id: c.studentId,
@@ -293,12 +313,16 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
         sent: c.sent,
         sent_date: c.sentDate,
       }));
-      if (rows.length > 0) await supabase.from('certificates').upsert(rows, { onConflict: 'id' });
+      await supabase.from('certificates').upsert(rows, { onConflict: 'id' });
     }
 
-    // 7. Final Reports
-    if (db.finalReports) {
-      const rows = db.finalReports.map((r) => ({
+    // 7. Final Reports (Informes de estudiantes)
+    const reportIds = (db.finalReports || []).map((r) => r.id);
+    if (reportIds.length === 0) {
+      await supabase.from('final_reports').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('final_reports').delete().not('id', 'in', `(${reportIds.join(',')})`);
+      const rows = (db.finalReports || []).map((r) => ({
         id: r.id,
         student_id: r.studentId,
         student_name: r.studentName,
@@ -308,12 +332,16 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
         data_url: r.dataUrl,
         date: r.date,
       }));
-      if (rows.length > 0) await supabase.from('final_reports').upsert(rows, { onConflict: 'id' });
+      await supabase.from('final_reports').upsert(rows, { onConflict: 'id' });
     }
 
     // 8. Announcements
-    if (db.announcements) {
-      const rows = db.announcements.map((a) => ({
+    const annIds = (db.announcements || []).map((a) => a.id);
+    if (annIds.length === 0) {
+      await supabase.from('announcements').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('announcements').delete().not('id', 'in', `(${annIds.join(',')})`);
+      const rows = (db.announcements || []).map((a) => ({
         id: a.id,
         audience: a.audience,
         title: a.title,
@@ -324,12 +352,16 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
         read_by_prof: a.readByProf,
         read_by_est: a.readByEst,
       }));
-      if (rows.length > 0) await supabase.from('announcements').upsert(rows, { onConflict: 'id' });
+      await supabase.from('announcements').upsert(rows, { onConflict: 'id' });
     }
 
     // 9. Admin Notifications
-    if (db.adminNotifications) {
-      const rows = db.adminNotifications.map((n) => ({
+    const notifIds = (db.adminNotifications || []).map((n) => n.id);
+    if (notifIds.length === 0) {
+      await supabase.from('admin_notifications').delete().neq('id', -999999999);
+    } else {
+      await supabase.from('admin_notifications').delete().not('id', 'in', `(${notifIds.join(',')})`);
+      const rows = (db.adminNotifications || []).map((n) => ({
         id: n.id,
         role: n.role,
         student_key: n.studentKey,
@@ -341,7 +373,7 @@ export async function saveDatabaseToSupabase(db: Database): Promise<void> {
         date: n.date,
         read: n.read,
       }));
-      if (rows.length > 0) await supabase.from('admin_notifications').upsert(rows, { onConflict: 'id' });
+      await supabase.from('admin_notifications').upsert(rows, { onConflict: 'id' });
     }
 
     // 10. Metadata (period, example, rules)

@@ -362,6 +362,15 @@ export const StudentPortal: React.FC = () => {
     }
   };
 
+  const handleDeleteEvidence = (logId: number) => {
+    if (!window.confirm('¿Deseas eliminar este registro de evidencia de horas?')) return;
+    updateDB((prev) => ({
+      ...prev,
+      hourLogs: (prev.hourLogs || []).filter((h) => h.id !== logId),
+    }));
+    showToast('Evidencia eliminada correctamente.', 'info');
+  };
+
   const handleSubmitFinalReport = () => {
     if (!finalReportFile) {
       showToast('Selecciona el archivo PDF de tu Informe Final.', 'error');
@@ -1297,14 +1306,25 @@ export const StudentPortal: React.FC = () => {
                           </td>
                           <td className="px-4 py-3.5">
                             {l.status !== 'Validado' ? (
-                              <button
-                                type="button"
-                                onClick={() => openEditEvidence(l)}
-                                className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline text-primary font-label text-label-sm hover:bg-surface-secondary cursor-pointer"
-                              >
-                                <span className="material-symbols-outlined text-[15px]">edit</span>
-                                <span>Editar</span>
-                              </button>
+                              <div className="flex items-center gap-1.5">
+                                <button
+                                  type="button"
+                                  onClick={() => openEditEvidence(l)}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline text-primary font-label text-label-sm hover:bg-surface-secondary cursor-pointer"
+                                >
+                                  <span className="material-symbols-outlined text-[15px]">edit</span>
+                                  <span>Editar</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  onClick={() => handleDeleteEvidence(l.id)}
+                                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded border border-outline text-rejected hover:bg-rejected-container/30 font-label text-label-sm cursor-pointer"
+                                  title="Borrar evidencia"
+                                >
+                                  <span className="material-symbols-outlined text-[15px]">delete</span>
+                                  <span>Borrar</span>
+                                </button>
+                              </div>
                             ) : (
                               <span className="font-body text-label-sm text-on-surface-secondary">
                                 —
